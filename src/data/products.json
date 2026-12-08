@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "steel-exterior-door-2",
+    "name": "Steel Exterior Door",
+    "model": null,
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/02/etdorr.png",
+    "price": 65000.0,
+    "regularPrice": 70000.0,
+    "sku": null,
+    "description": "Exterior steel door, 1200 × 2100 mm. Confirm frame, finish and opening direction with the Nexaluxe team.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "steel-exterior-door",
+    "name": "Steel Exterior Door",
+    "model": null,
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/02/etdoor.png",
+    "price": 55000.0,
+    "regularPrice": 60000.0,
+    "sku": null,
+    "description": "Exterior steel door, 1200 × 2100 mm. Confirm frame, finish and opening direction with the Nexaluxe team.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "heat-towel",
+    "name": "Heat Towel",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/towel.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "36",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "pipe",
+    "name": "Pipe",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/pipe.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "35",
+    "description": "600mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shataf",
+    "name": "Shataf",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/shart.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "34",
+    "description": "Handheld bathroom bidet spray fitting. Confirm finish, included fittings and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-8",
+    "name": "towel series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image30.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "33",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-7",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/black.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "32",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-6",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/tw1.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "31",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-5",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/black.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "30",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-4",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/towel2.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "29",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-3",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/towelblack.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "28",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shower-3",
+    "name": "Shower",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/shower1.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "27",
+    "description": "Bathroom shower fitting. Confirm finish, connection type and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "sink-mixer",
+    "name": "Sink Mixer",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image23.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "26",
+    "description": "Bathroom sink mixer fitting. Confirm tap configuration, finish and compatibility before ordering.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-mixer",
+    "name": "Wall Mixer",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/wal.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "25",
+    "description": "Bathroom wall mixer fitting. Confirm tap configuration, finish and compatibility before ordering.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "sus-stainless-basinfloor-mixer",
+    "name": "SUS stainless basin+floor mixer",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image34-.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "24",
+    "description": "420*420mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "basin-led-mirror",
+    "name": "Basin + LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image21.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "23",
+    "description": "450*450mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "basin-r",
+    "name": "Basin r",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image50.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "22",
+    "description": "Basin r for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror-4",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/cabinate.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "21",
+    "description": "600mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shower-2",
+    "name": "shower",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/cema-1024x1024.png",
+    "price": 420.0,
+    "regularPrice": null,
+    "sku": "20",
+    "description": "Bathroom shower fitting. Confirm finish, connection type and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shower",
+    "name": "Shower",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/showerdw.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "19",
+    "description": "Bathroom shower fitting. Confirm finish, connection type and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "floor-drain-2",
+    "name": "Floor Drain",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/florro-drain.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "18",
+    "description": "100*100mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "floor-drain",
+    "name": "Floor Drain",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image14.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "17",
+    "description": "80*300mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-2",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image49.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "16",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/series.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "15",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-basin-3",
+    "name": "Wall-Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image-4.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "14",
+    "description": "520mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "sink",
+    "name": "Sink",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/sink.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "13",
+    "description": "780*430mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror-3",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/mirror.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "12",
+    "description": "1000mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror-2",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/mirror-2.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "11",
+    "description": "1200mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "two-piece-toilet",
+    "name": "Two Piece Toilet",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/toilet-1.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "10",
+    "description": "Two Piece Toilet for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/wallmirror.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "9",
+    "description": "800mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toiletbasin",
+    "name": "Toilet+Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/btoilet.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "8",
+    "description": "Toilet+Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toiletwall-hung-basin-2",
+    "name": "Toilet+Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/bbtoilet.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "7",
+    "description": "Toilet+Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-basin-2",
+    "name": "Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/basin.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "6",
+    "description": "Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toilet-2",
+    "name": "Toilet",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/toil.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "5",
+    "description": "Toilet for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toilet",
+    "name": "Toilet",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image47-removebg-preview.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "4",
+    "description": "Toilet for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-basin",
+    "name": "Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/fautes.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "3",
+    "description": "Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-wc",
+    "name": "Wall-Hung Wc",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image3-removebg-preview-1.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "2",
+    "description": "Wall-Hung Wc for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toiletwall-hung-basin",
+    "name": "Toilet+Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/image2-removebg-preview.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "1",
+    "description": "Toilet+Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-25",
+    "name": "Modern Series Wooden Door NEX-25",
+    "model": "NEX-25",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-25.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-25",
+    "description": "Premium wooden door model NEX-25. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-24",
+    "name": "Modern Series Wooden Door NEX-24",
+    "model": "NEX-24",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-24.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-24",
+    "description": "Premium wooden door model NEX-24. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-23",
+    "name": "Modern Series Wooden Door NEX-23",
+    "model": "NEX-23",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-23.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-23",
+    "description": "Premium wooden door model NEX-23. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-22",
+    "name": "Modern Series Wooden Door NEX-22",
+    "model": "NEX-22",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-22.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-22",
+    "description": "Premium wooden door model NEX-22. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-21",
+    "name": "Modern Series Wooden Door NEX-21",
+    "model": "NEX-21",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-21.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-21",
+    "description": "Premium wooden door model NEX-21. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-20",
+    "name": "Modern Series Wooden Door NEX-20",
+    "model": "NEX-20",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/doro-1024x1024.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-20",
+    "description": "Premium wooden door model NEX-20. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-19",
+    "name": "Neutral Tones Wooden Door NEX-19",
+    "model": "NEX-19",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-19.png",
+    "price": 19500.0,
+    "regularPrice": 21000.0,
+    "sku": "NEX-19",
+    "description": "Premium wooden door model NEX-19. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-18",
+    "name": "Classic Redwood Wooden Door NEX-18",
+    "model": "NEX-18",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-18.png",
+    "price": 19500.0,
+    "regularPrice": 21000.0,
+    "sku": "NEX-18",
+    "description": "Premium wooden door model NEX-18. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-17",
+    "name": "Classic Redwood Wooden Door NEX-17",
+    "model": "NEX-17",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-17.png",
+    "price": 19500.0,
+    "regularPrice": 21000.0,
+    "sku": "NEX-17",
+    "description": "Premium wooden door model NEX-17. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-16",
+    "name": "Classic Redwood Wooden Door NEX-16",
+    "model": "NEX-16",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-16.png",
+    "price": 19500.0,
+    "regularPrice": 21000.0,
+    "sku": "NEX-16",
+    "description": "Premium wooden door model NEX-16. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-15",
+    "name": "Classic Redwood Wooden Door NEX-15",
+    "model": "NEX-15",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-15.png",
+    "price": 19500.0,
+    "regularPrice": 21000.0,
+    "sku": "NEX-15",
+    "description": "Premium wooden door model NEX-15. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-14",
+    "name": "Neutral Tones Wooden Door NEX-14",
+    "model": "NEX-14",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-14.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-14",
+    "description": "Premium wooden door model NEX-14. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-13",
+    "name": "Neutral Tones Wooden Door NEX-13",
+    "model": "NEX-13",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-13.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-13",
+    "description": "Premium wooden door model NEX-13. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-12",
+    "name": "Neutral Tones Wooden Door NEX-12",
+    "model": "NEX-12",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-12.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-12",
+    "description": "Premium wooden door model NEX-12. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-nex-11",
+    "name": "Neutral Tones Wooden Door NEX-11",
+    "model": "NEX-11",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-11.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-11",
+    "description": "Premium wooden door model NEX-11. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-10",
+    "name": "Neutral Tones Wooden Door NEX-10",
+    "model": "NEX-10",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-10.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-10",
+    "description": "Premium wooden door model NEX-10. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "italian-walnut-wooden-door-fdc-09",
+    "name": "Italian Walnut Wooden Door NEX-09",
+    "model": "NEX-09",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-09.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-09",
+    "description": "Premium wooden door model NEX-09. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "italian-walnut-wooden-door-fdc-08",
+    "name": "Italian Walnut Wooden Door NEX-08",
+    "model": "NEX-08",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-08.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-08",
+    "description": "Premium wooden door model NEX-08. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-walnut-wooden-door-fdc-07",
+    "name": "Aige Walnut Wooden Door NEX-07",
+    "model": "NEX-07",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-07.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-07",
+    "description": "Premium wooden door model NEX-07. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-walnut-wooden-door-fdc-06",
+    "name": "Aige Walnut Wooden Door NEX-06",
+    "model": "NEX-06",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-19-1.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-06",
+    "description": "Premium wooden door model NEX-06. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-walnut-wooden-door-fdc-05",
+    "name": "Aige Walnut Wooden Door NEX-05",
+    "model": "NEX-05",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-05.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-05",
+    "description": "Premium wooden door model NEX-05. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "light-grey-wooden-door-fdc-04",
+    "name": "Light Grey Wooden Door NEX-04",
+    "model": "NEX-04",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-11.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-04",
+    "description": "Premium wooden door model NEX-04. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-oak-wooden-door-fdc-03",
+    "name": "Aige Oak Wooden Door NEX-03",
+    "model": "NEX-03",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-05.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-03",
+    "description": "Premium wooden door model NEX-03. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-oak-wooden-door-fdc-02",
+    "name": "Aige Oak Wooden Door NEX-02",
+    "model": "NEX-02",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-19-1.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-02",
+    "description": "Premium wooden door model NEX-02. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "fdc-wooden-door-fdc-01",
+    "name": "FDC Wooden Door NEX-01",
+    "model": "NEX-01",
+    "category": "Doors",
+    "image": "https://nexaluxe.co.ke/wp-content/uploads/2026/01/FDC-22.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-01",
+    "description": "Premium wooden door model NEX-01. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  }
+]
