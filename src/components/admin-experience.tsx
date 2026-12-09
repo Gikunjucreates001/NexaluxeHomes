@@ -41,9 +41,7 @@ export default function AdminExperience({ initialStatus, email = "" }: { initial
   const [status, setStatus] = useState(initialStatus);
   const [activeEmail, setActiveEmail] = useState(email);
   const [section, setSection] = useState<Section>("overview");
-  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
   const [authBusy, setAuthBusy] = useState(false);
-  const [authMessage, setAuthMessage] = useState("");
   const [authError, setAuthError] = useState("");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -102,7 +100,6 @@ export default function AdminExperience({ initialStatus, email = "" }: { initial
     const supabase = createClient();
     if (!supabase) { setAuthError("Supabase is not configured for this deployment yet."); return; }
     setAuthBusy(true);
-    setAuthMessage("");
     setAuthError("");
     const data = new FormData(event.currentTarget);
     const userEmail = String(data.get("email") ?? "").trim().toLowerCase();
@@ -123,16 +120,9 @@ export default function AdminExperience({ initialStatus, email = "" }: { initial
       setStatus("ready");
       router.refresh();
     }
-    if (authMode === "signin") {
-      const { error } = await supabase.auth.signInWithPassword({ email: userEmail, password });
-      if (error) setAuthError(error.message);
-      else await verifyAdminAccess();
-    } else {
-      const { data: signup, error } = await supabase.auth.signUp({ email: userEmail, password });
-      if (error) setAuthError(error.message);
-      else if (signup.session) await verifyAdminAccess();
-      else setAuthMessage("Check your email to confirm the account, then return here to sign in. Only the allowlisted Nexaluxe admin email can open the dashboard.");
-    }
+    const { error } = await supabase.auth.signInWithPassword({ email: userEmail, password });
+    if (error) setAuthError("We couldn’t sign you in. Check your credentials or ask the workspace owner for access.");
+    else await verifyAdminAccess();
     setAuthBusy(false);
   }
 
@@ -324,20 +314,18 @@ export default function AdminExperience({ initialStatus, email = "" }: { initial
     return <main className="admin-entry-page">
       <div className="admin-entry-card">
         <Link className="admin-back-link" href="/">← Back to Nexaluxe Homes</Link>
-        <p className="eyebrow"><span /> Nexaluxe Homes · Admin</p>
-        <h1>{setup ? "Admin access is being prepared." : blocked ? "This account isn’t on the admin list." : authMode === "signin" ? "Welcome back." : "Create your admin sign-in."}</h1>
-        <p className="admin-entry-copy">{setup ? "The secure Supabase connection or admin database migration is not ready yet. The public storefront remains available." : blocked ? `Signed in as ${activeEmail}. Ask the project owner to add this exact email to the admin allowlist.` : "Sign in with the email address approved for Nexaluxe administration."}</p>
+        <p className="eyebrow"><span /> Nexaluxe Homes · Adminspace</p>
+        <h1>{setup ? "Adminspace is being prepared." : blocked ? "This account doesn’t have Adminspace access." : "Welcome back."}</h1>
+        <p className="admin-entry-copy">{setup ? "The secure Supabase connection or Adminspace database migration is not ready yet. The public storefront remains available." : blocked ? `Signed in as ${activeEmail}. Ask the project owner to add this email to the private Adminspace access list.` : "Sign in with the email address approved for Nexaluxe Adminspace."}</p>
         {!setup && !blocked && <form className="admin-auth-form" onSubmit={authenticate}>
           <Field label="Email address"><input type="email" name="email" autoComplete="email" required /></Field>
-          <Field label="Password"><input type="password" name="password" autoComplete={authMode === "signin" ? "current-password" : "new-password"} minLength={8} required /></Field>
+          <Field label="Password"><input type="password" name="password" autoComplete="current-password" minLength={8} required /></Field>
           {authError && <p className="admin-error" role="alert">{authError}</p>}
-          {authMessage && <p className="admin-success" role="status">{authMessage}</p>}
-          <button className="admin-primary-button" disabled={authBusy}>{authBusy ? "Please wait…" : authMode === "signin" ? "Sign in" : "Create sign-in"}<span aria-hidden="true">→</span></button>
-          <button className="admin-link-button" type="button" onClick={() => { setAuthMode(authMode === "signin" ? "signup" : "signin"); setAuthError(""); setAuthMessage(""); }}>{authMode === "signin" ? "First time? Create an account" : "Already registered? Sign in"}</button>
+          <button className="admin-primary-button" disabled={authBusy}>{authBusy ? "Please wait…" : "Sign in to Adminspace"}<span aria-hidden="true">→</span></button>
         </form>}
         {blocked && <button className="admin-primary-button" type="button" onClick={signOut}>Sign out <span aria-hidden="true">→</span></button>}
         {setup && authError && <p className="admin-error" role="alert">{authError}</p>}
-        {setup && <p className="admin-entry-note">Admin access is protected by Supabase Auth and database row-level policies.</p>}
+        <p className="admin-entry-note">Private workspace · Access is restricted to approved Nexaluxe accounts.</p>
       </div>
     </main>;
   }
@@ -345,14 +333,14 @@ export default function AdminExperience({ initialStatus, email = "" }: { initial
   const activeSection = sections.find((item) => item.id === section) ?? sections[0];
   return <main className="admin-shell">
     <aside className="admin-sidebar">
-      <Link className="admin-brand" href="/"><Image src="/nexaluxe-homes-logo-circle.png" alt="" width={48} height={48} /><span><strong>NEXALUXE</strong><small>HOMES · ADMIN</small></span></Link>
-      <p className="admin-sidebar-label">WORKSPACE</p>
-      <nav aria-label="Admin navigation">{sections.map((item) => <button className={section === item.id ? "active" : ""} type="button" key={item.id} onClick={() => { setSection(item.id); setMessage(""); setErrorMessage(""); }}><span aria-hidden="true">{item.icon}</span>{item.label}</button>)}</nav>
+      <Link className="admin-brand" href="/"><Image src="/nexaluxe-homes-logo-circle.png" alt="" width={48} height={48} /><span><strong>NEXALUXE</strong><small>HOMES · ADMINSPACE</small></span></Link>
+      <p className="admin-sidebar-label">STORE WORKSPACE</p>
+      <nav aria-label="Adminspace navigation">{sections.map((item) => <button className={section === item.id ? "active" : ""} type="button" key={item.id} onClick={() => { setSection(item.id); setMessage(""); setErrorMessage(""); }}><span aria-hidden="true">{item.icon}</span>{item.label}</button>)}</nav>
       <div className="admin-sidebar-bottom"><span>Signed in as</span><strong>{activeEmail}</strong><button type="button" onClick={signOut}>Sign out ↗</button><Link href="/">← View storefront</Link></div>
     </aside>
 
     <section className="admin-main">
-      <header className="admin-topbar"><div><p className="eyebrow"><span /> Nexaluxe management</p><h1>{activeSection.label}</h1></div><div className="admin-top-actions"><Link href="/shop" target="_blank" rel="noopener noreferrer">View shop ↗</Link><span className="admin-live-indicator"><i /> Live data</span></div></header>
+      <header className="admin-topbar"><div><p className="eyebrow"><span /> NEXALUXE HOMES · ADMINSPACE</p><h1>{activeSection.label}</h1></div><div className="admin-top-actions"><Link href="/shop" target="_blank" rel="noopener noreferrer">View shop ↗</Link><span className="admin-live-indicator"><i /> Live data</span></div></header>
       <div className="admin-content">
         {message && <p className="admin-banner admin-banner-success" role="status">{message}<button type="button" onClick={() => setMessage("")}>×</button></p>}
         {errorMessage && <p className="admin-banner admin-banner-error" role="alert">{errorMessage}<button type="button" onClick={() => setErrorMessage("")}>×</button></p>}

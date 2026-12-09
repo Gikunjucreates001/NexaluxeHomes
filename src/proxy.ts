@@ -28,9 +28,13 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);
 
+  const pathname = request.nextUrl.pathname;
+  const isPrivateWorkspace = pathname === "/adminspace" || pathname.startsWith("/adminspace/") || pathname === "/admin" || pathname.startsWith("/admin/");
+  if (isPrivateWorkspace) response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key || !request.nextUrl.pathname.startsWith("/admin")) return response;
+  if (!url || !key || !isPrivateWorkspace) return response;
 
   const supabase = createServerClient(url, key, {
     cookies: {
