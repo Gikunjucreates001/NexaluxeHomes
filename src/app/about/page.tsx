@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { RouteFooter, RouteHeader } from "@/components/commerce-ui";
-import { categories, products } from "@/data/catalog";
+import { categories } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: "About Nexaluxe Homes | Considered finishes for every home",
@@ -28,31 +28,31 @@ export default function AboutPage() {
         <section className="about-hero shell">
           <div className="about-hero-copy">
             <p className="eyebrow"><span /> Nexaluxe Homes · Ruiru, Kenya</p>
-            <h1>Thoughtful finishes.<br /><em>Homes that feel like yours.</em></h1>
-            <p>From the front door to the finishing touches, Nexaluxe brings together practical home products and helpful guidance for your next project.</p>
-            <div className="about-actions"><Link className="button button-dark" href="/shop">Explore the catalogue <span aria-hidden="true">→</span></Link><Link className="about-text-link" href="/shop?category=Doors">Discover the door collection <span aria-hidden="true">↗</span></Link></div>
+            <h1>The details that make a house <em>feel like home.</em></h1>
+            <p>Explore doors, locks, electrical fittings, lighting and surfaces in one considered collection, with a local team ready to help you choose.</p>
+            <div className="about-actions"><Link className="button button-dark" href="/shop">Explore the catalogue <span aria-hidden="true">→</span></Link><Link className="about-text-link" href="/contact">Talk to our team <span aria-hidden="true">↗</span></Link></div>
           </div>
           <div className="about-hero-image"><Image src={gallery[0].image} alt="Door design from the Nexaluxe Homes catalogue" fill priority sizes="(max-width: 760px) 100vw, 52vw" /></div>
-          <div className="about-hero-note"><span>01</span><p>Make room for the details<br /><strong>that make a home yours.</strong></p></div>
+          <div className="about-hero-note"><span>01</span><p>Start with the right details<br /><strong>for the way you live.</strong></p></div>
         </section>
 
         <section className="about-story shell">
-          <div className="about-story-heading"><p className="eyebrow"><span /> The Nexaluxe approach</p><h2>Good choices begin<br />with <em>the right details.</em></h2></div>
-          <div className="about-story-copy"><p>Nexaluxe Homes helps you explore the finishes that bring a space together: doors, locks and hardware, electrical fittings, lighting, ceramics and bath fittings.</p><p>We keep product information and current prices easy to compare, then help you confirm specifications, availability and delivery before you place an order.</p><Link className="text-button" href="/contact">Talk through your project <span aria-hidden="true">→</span></Link></div>
+          <div className="about-story-heading"><p className="eyebrow"><span /> The Nexaluxe approach</p><h2>Thoughtful choices,<br /><em>from entry to finish.</em></h2></div>
+          <div className="about-story-copy"><p>A home comes together through the details. Nexaluxe Homes brings doors, locks and hardware, electrical fittings, lighting, ceramics and bath fittings into one place to explore.</p><p>Compare the available options, then speak with our team to confirm the specification, current price, stock and delivery for your project.</p><Link className="text-button" href="/contact">Talk through your project <span aria-hidden="true">→</span></Link></div>
         </section>
 
         <section className="about-values shell">
-          <div className="about-section-heading"><div><p className="eyebrow"><span /> Why choose Nexaluxe</p><h2>Finishing, made <em>clearer.</em></h2></div><p>From first browse to final confirmation, get useful details and a real team to help with the next step.</p></div>
+          <div className="about-section-heading"><div><p className="eyebrow"><span /> Why choose Nexaluxe</p><h2>Finishing, made <em>clearer.</em></h2></div><p>Find the essentials in one catalogue, understand your options and get help with the details before you order.</p></div>
           <div className="about-value-grid">
-            <article><span>01</span><h3>One place to explore</h3><p>Browse key home-finish categories together and compare the details that matter for your space.</p></article>
-            <article><span>02</span><h3>Clear product details</h3><p>Use listed prices, descriptions and SKUs as a starting point, then confirm the final specification with our team.</p></article>
-            <article><span>03</span><h3>Careful order checks</h3><p>We confirm stock, measurements, finish options and delivery arrangements before payment.</p></article>
+            <article><span>01</span><h3>A complete view</h3><p>Browse essential home-finish categories together, from a statement entrance to the final room details.</p></article>
+            <article><span>02</span><h3>Details up front</h3><p>Review product descriptions, SKUs and listed prices, then confirm the exact options for your selection.</p></article>
+            <article><span>03</span><h3>Local guidance</h3><p>Get help checking dimensions, material options, availability and delivery for your location.</p></article>
           </div>
         </section>
 
         <section className="about-quality shell">
           <div className="about-quality-image"><Image src={gallery[1].image} alt="Lighting from the Nexaluxe Homes product catalogue" fill sizes="(max-width: 760px) 100vw, 46vw" /></div>
-          <div className="about-quality-copy"><p className="eyebrow"><span /> Quality assurance</p><h2>Careful checks<br />before you <em>choose.</em></h2><p>Every project has its own measurements, finishes and delivery needs. Our team helps you review the product details and confirm availability before you commit.</p><ul><li>Check dimensions and fit for your space</li><li>Confirm material and finish options</li><li>Verify current price, stock and delivery</li></ul><p className="about-quality-note">Product listings are a guide. Final details are confirmed with Nexaluxe before payment.</p></div>
+          <div className="about-quality-copy"><p className="eyebrow"><span /> Choose with confidence</p><h2>Get the details<br />right for <em>your space.</em></h2><p>Finishes can vary by material, size and availability. Before ordering, check that the option fits your room and project requirements.</p><ul><li>Review measurements and installation requirements</li><li>Confirm material, colour and finish options</li><li>Check current price, availability and delivery</li></ul><p className="about-quality-note">Catalogue details help you compare. Confirm final specifications and availability with Nexaluxe before payment.</p></div>
         </section>
 
         <section className="about-gallery shell">

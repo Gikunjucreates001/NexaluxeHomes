@@ -186,7 +186,6 @@ export default function Storefront() {
           <CategoryMegaMenu id="electrical" label="Electrical" name="Electrical fittings" />
           <CategoryMegaMenu id="lighting" label="Lighting" name="Lighting" />
           <CategoryMegaMenu id="ceramics" label="Ceramics" name="Ceramics & surfaces" />
-          <Link href="/about">About</Link>
         </nav>
 
         <div className="header-actions">
@@ -222,7 +221,6 @@ export default function Storefront() {
           <Link href="/shop?category=Electrical">Electrical</Link>
           <Link href="/shop?category=Lighting">Lighting</Link>
           <Link href="/shop?category=Ceramics">Ceramics</Link>
-          <Link href="/about">About</Link>
         </nav>
 
         {mobileMenuOpen && (
@@ -233,7 +231,6 @@ export default function Storefront() {
             <Link href="/shop?category=Electrical" onClick={() => setMobileMenuOpen(false)}>Electrical <Icon name="arrow" size={15} /></Link>
             <Link href="/shop?category=Lighting" onClick={() => setMobileMenuOpen(false)}>Lighting <Icon name="arrow" size={15} /></Link>
             <Link href="/shop?category=Ceramics" onClick={() => setMobileMenuOpen(false)}>Ceramics <Icon name="arrow" size={15} /></Link>
-            <Link href="/about" onClick={() => setMobileMenuOpen(false)}>About Nexaluxe <Icon name="arrow" size={15} /></Link>
             <button className="mobile-nav-account" type="button" onClick={(event) => { setMobileMenuOpen(false); openAccount(event.currentTarget); }}>Sign in / create account <Icon name="arrow" size={15} /></button>
             <a href="#projects" onClick={() => setMobileMenuOpen(false)}>For your project <Icon name="arrow" size={15} /></a>
             <button className="mobile-nav-contact" type="button" onClick={(event) => { openContact(event.currentTarget); setMobileMenuOpen(false); }}>Talk to our team <Icon name="arrow" size={15} /></button>
