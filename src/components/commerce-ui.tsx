@@ -7,6 +7,7 @@ import { useRef, useState } from "react";
 import { useAccountModal } from "@/components/account-modal-context";
 import { useContactDropdown } from "@/components/contact-dropdown";
 import { useCart } from "@/components/cart-context";
+import { useCatalog } from "@/components/catalog-provider";
 import { brandLogo, categories, discountLabel, doorFamilies, doorFamilySlug, nexaluxeEmail, nexaluxePhone, Product, productPricing, productsForDoorFamily, productsForCategory } from "@/data/catalog";
 
 function HeaderIcon({ name }: { name: "user" | "cart" | "menu" | "close" }) {
@@ -21,11 +22,12 @@ function HeaderIcon({ name }: { name: "user" | "cart" | "menu" | "close" }) {
 }
 
 export function DoorMegaMenu() {
+  const { products: catalogProducts } = useCatalog();
   const [open, setOpen] = useState(false);
   const [activeFamily, setActiveFamily] = useState("Classic Redwood");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
-  const familyProducts = productsForDoorFamily(activeFamily);
+  const familyProducts = catalogProducts.filter((product) => product.category === "Doors" && product.name.replace(/\s+(?:wooden\s+)?door(?:\s+.*)?$/i, "").trim() === activeFamily);
   const preview = familyProducts.find((product) => product.id === previewId) ?? familyProducts[0];
 
   function selectFamily(family: string) {
@@ -92,10 +94,11 @@ const categorySubgroups: Record<string, string[]> = {
 };
 
 export function CategoryMegaMenu({ id, label, name }: { id: string; label: string; name: string }) {
+  const { products: catalogProducts } = useCatalog();
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<number | null>(null);
   const category = categories.find((item) => item.id === id);
-  const range = productsForCategory(name).slice(0, 3);
+  const range = catalogProducts.filter((product) => product.category.toLowerCase() === name.toLowerCase()).slice(0, 3);
   const href = `/shop?category=${encodeURIComponent(name)}`;
 
   function keepOpen() {
@@ -138,15 +141,20 @@ export function CategoryMegaMenu({ id, label, name }: { id: string; label: strin
 
 export function AnnouncementBar() {
   const { openContact } = useContactDropdown();
+  const { announcements } = useCatalog();
+  const messages = [
+    ...announcements.map((item) => `${item.title}: ${item.message}`),
+    "Doors. Lighting. Thoughtful finishing touches.",
+    "Delivery costs are confirmed by location",
+  ];
   return (
     <div className="announcement">
-      <div className="announcement-window" aria-label="Thoughtful finishes. Confident choices. Free shipping on orders above $70.">
+      <div className="announcement-window" aria-label={messages.join(". ")}>
         <div className="announcement-track" aria-hidden="true">
           {[0, 1].map((copy) => <span className="announcement-message-group" key={copy}>
-            <span>Doors. Lighting. Thoughtful finishing touches.</span>
-            <i>✦</i>
-            <span>Free shipping on orders above $70</span>
-            <i>✦</i>
+            {messages.map((message, index) => <span className="announcement-message" key={`${copy}-${index}`}>
+              {index > 0 && <i>✦</i>}{message}
+            </span>)}
           </span>)}
         </div>
       </div>
@@ -208,7 +216,7 @@ export function RouteFooter() {
           <Link href="/"><Image src={brandLogo} alt="Nexaluxe Homes" width={96} height={96} /></Link>
           <p>Doors and finishing details for homes across Kenya.</p>
         </div>
-        <div className="footer-links"><h3>Explore</h3><Link href="/shop">Shop all</Link><Link href="/shop?category=Doors">Doors</Link><Link href="/#projects">Project guidance</Link></div>
+          <div className="footer-links"><h3>Explore</h3><Link href="/shop">Shop all</Link><Link href="/shop?category=Doors">Doors</Link><Link href="/about">About Nexaluxe</Link><Link href="/#projects">Project guidance</Link></div>
         <div className="footer-links">
           <h3>Support</h3>
           <Link href="/cart">Your cart</Link><Link href="/checkout">Order inquiry</Link><button className="footer-contact-trigger" type="button" onClick={(event) => openContact(event.currentTarget)}>Contact and location</button>

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Product, products, productPricing } from "@/data/catalog";
+import { Product, productPricing } from "@/data/catalog";
+import { useCatalog } from "@/components/catalog-provider";
 
 type CartEntry = { productId: string; quantity: number; option?: string };
 export type CartLine = CartEntry & { product: Product; key: string; unitPrice: number; regularPrice: number | null };
@@ -22,6 +23,7 @@ const STORAGE_KEY = "nexaluxe-cart-v1";
 const keyFor = (entry: CartEntry) => `${entry.productId}::${entry.option ?? ""}`;
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { products } = useCatalog();
   const [entries, setEntries] = useState<CartEntry[]>([]);
   const [confirmation, setConfirmation] = useState<{ name: string; option?: string } | null>(null);
   const [ready, setReady] = useState(false);
@@ -40,7 +42,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 return productPricing(product, entry.option).price !== null;
               }) &&
               Number.isInteger(entry.quantity) &&
-              entry.quantity > 0,
+              entry.quantity > 0 &&
+              entry.quantity <= 99,
           ),
         );
       }
@@ -49,7 +52,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } finally {
       setReady(true);
     }
-  }, []);
+  }, [products]);
 
   useEffect(() => {
     if (ready) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
@@ -70,12 +73,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (price === null) return [];
         return [{ ...entry, key: keyFor(entry), product, unitPrice: price, regularPrice }];
       }),
-    [entries],
+    [entries, products],
   );
   const count = lines.reduce((total, line) => total + line.quantity, 0);
   const subtotal = lines.reduce((total, line) => total + line.unitPrice * line.quantity, 0);
 
   function addItem(product: Product, quantity = 1, option?: string) {
+    const currentProduct = products.find((item) => item.id === product.id);
+    if (!currentProduct || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
+    product = currentProduct;
     if (!product.inStock || productPricing(product, option).price === null) return;
     if (product.materialPrices.length && (!option || !product.materials.includes(option))) return;
     const selectedOption = option && product.materials.includes(option) ? option : undefined;
@@ -97,7 +103,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setEntries((current) =>
       current
         .map((entry) =>
-          keyFor(entry) === lineKey ? { ...entry, quantity: Math.max(0, quantity) } : entry,
+          keyFor(entry) === lineKey ? { ...entry, quantity: Math.max(0, Math.min(99, quantity)) } : entry,
         )
         .filter((entry) => entry.quantity > 0),
     );

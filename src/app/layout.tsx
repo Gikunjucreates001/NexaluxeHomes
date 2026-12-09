@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
 import { CartProvider } from "@/components/cart-context";
 import { AccountModalProvider } from "@/components/account-modal-context";
 import { ContactDropdownProvider } from "@/components/contact-dropdown";
 import NexaGuide from "@/components/nexa-guide";
+import { CatalogProvider } from "@/components/catalog-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,21 +19,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
     children: ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('nexaluxe-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}" }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('nexaluxe-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}" }} />
       </head>
       <body>
-        <CartProvider>
-          <AccountModalProvider><ContactDropdownProvider>{children}</ContactDropdownProvider></AccountModalProvider>
-          <NexaGuide />
-        </CartProvider>
+        <CatalogProvider>
+          <CartProvider>
+            <AccountModalProvider><ContactDropdownProvider>{children}</ContactDropdownProvider></AccountModalProvider>
+            <NexaGuide />
+          </CartProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

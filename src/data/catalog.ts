@@ -153,6 +153,45 @@ export const products: Product[] = (productSnapshot as ProductSnapshot[]).map((p
   tag: product.category === "Doors" ? (product.name.toLowerCase().includes("steel") ? "Exterior" : "Interior") : product.category,
 }));
 
+export type CatalogProductRow = {
+  id: string;
+  name: string;
+  model: string | null;
+  category: string;
+  image_url: string;
+  price: number | string | null;
+  regular_price: number | string | null;
+  sku: string | null;
+  description: string;
+  in_stock: boolean;
+  materials: string[] | null;
+  material_prices: MaterialPrice[] | null;
+};
+
+export function productFromDatabase(row: CatalogProductRow): Product {
+  const product: Product = {
+    id: row.id,
+    name: row.name,
+    model: row.model,
+    category: row.category,
+    image: row.image_url,
+    price: row.price === null ? null : Number(row.price),
+    regularPrice: row.regular_price === null ? null : Number(row.regular_price),
+    sku: row.sku,
+    description: row.description,
+    inStock: row.in_stock,
+    materials: row.materials ?? [],
+    materialPrices: row.material_prices ?? [],
+    priceLabel: "",
+  };
+  return {
+    ...product,
+    priceLabel: productPriceLabel(product),
+    priceNote: productPriceNote(product),
+    tag: product.category === "Doors" ? (product.name.toLowerCase().includes("steel") ? "Exterior" : "Interior") : product.category,
+  };
+}
+
 export function doorFamily(productOrName: Product | string) {
   const name = typeof productOrName === "string" ? productOrName : productOrName.name;
   return name.replace(/\s+(?:wooden\s+)?door(?:\s+.*)?$/i, "").trim() || "Other doors";

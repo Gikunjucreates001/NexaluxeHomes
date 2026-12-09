@@ -1163,6 +1163,10 @@ html[data-theme="dark"] .explore-door-image { background-color: #f2f0eb; }
 .fulfilment-option.selected { border-color: var(--gold-dark); background: rgba(200,164,91,.09); }
 .fulfilment-radio { width: 14px; height: 14px; grid-row: span 2; border: 1px solid #a69b88; border-radius: 50%; }
 .fulfilment-option.selected .fulfilment-radio { border: 4px solid var(--gold-dark); }
+.payment-method-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 17px; }
+.payment-method-option { min-height: 54px; display: flex; align-items: center; gap: 9px; padding: 12px; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; background: transparent; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
+.payment-method-option.selected { border-color: var(--gold-dark); background: rgba(200,164,91,.09); }
+.payment-method-option.selected .fulfilment-radio { border: 4px solid var(--gold-dark); }
 .fulfilment-option strong { font-size: 10px; }
 .fulfilment-option small { grid-column: 2; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .pickup-address { display: flex; align-items: flex-start; gap: 11px; padding: 14px; background: rgba(200,164,91,.09); border: 1px solid rgba(200,164,91,.35); }
@@ -1209,7 +1213,7 @@ html[data-theme="dark"] .explore-door-image { background-color: #f2f0eb; }
   .checkout-stepper { gap: 6px; }
   .checkout-stepper > span { gap: 5px; font-size: 8px; }
   .checkout-stepper > span i { width: 19px; height: 19px; font-size: 7px; }
-  .fulfilment-options { grid-template-columns: 1fr; }
+  .fulfilment-options, .payment-method-options { grid-template-columns: 1fr; }
   .checkout-coupon-row button { min-width: 100px; }
   .checkout-summary { position: static; }
   .account-dialog { width: min(500px,calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); inset-inline-start: auto; inset-inline-end: 12px; inset-block-start: 76px; margin: 0; transform: none; border-radius: 14px; }

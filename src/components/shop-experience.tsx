@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { RouteFooter, RouteHeader, ProductCard } from "@/components/commerce-ui";
+import { useCatalog } from "@/components/catalog-provider";
 import { doorFamilies, doorFamily, doorFamilySlug, normalizeDoorFamily, nexaluxeWhatsApp, products, productsForDoorFamily } from "@/data/catalog";
 
 const filters = [
@@ -22,6 +23,7 @@ function normalizeFilter(value: string) {
 }
 
 export default function ShopExperience({ initialCategory, initialFamily, initialQuery }: { initialCategory: string; initialFamily: string; initialQuery: string }) {
+  const { products: catalogProducts } = useCatalog();
   const [category, setCategory] = useState(normalizeFilter(initialCategory));
   const [family, setFamily] = useState(normalizeDoorFamily(initialFamily));
   const [query, setQuery] = useState(initialQuery);
@@ -29,7 +31,7 @@ export default function ShopExperience({ initialCategory, initialFamily, initial
 
   const visibleProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    const matches = products.filter((product) => {
+    const matches = catalogProducts.filter((product) => {
       const categoryMatches = category === "All" || product.category.toLowerCase() === category.toLowerCase();
       const familyMatches = category !== "Doors" || !family || doorFamily(product) === family;
       const searchText = `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.category} ${product.description}`.toLowerCase();
@@ -38,7 +40,7 @@ export default function ShopExperience({ initialCategory, initialFamily, initial
     if (sort === "price-low") return matches.sort((a, b) => (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER));
     if (sort === "price-high") return matches.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     return matches;
-  }, [category, family, query, sort]);
+  }, [catalogProducts, category, family, query, sort]);
 
   return (
     <>

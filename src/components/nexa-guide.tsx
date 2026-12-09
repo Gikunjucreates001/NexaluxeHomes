@@ -1,6 +1,8 @@
 "use client";
 
 import { type CSSProperties, type FormEvent, type PointerEvent, useEffect, useRef, useState } from "react";
+import { useCatalog } from "@/components/catalog-provider";
+import { productPriceLabel } from "@/data/catalog";
 
 type Message = { role: "assistant" | "user"; text: string };
 type Point = { left: number; top: number };
@@ -45,10 +47,11 @@ function GuideIcon({ name, size = 18 }: { name: "robot" | "arrow" | "close"; siz
 }
 
 export default function NexaGuide() {
+  const { products: catalogProducts } = useCatalog();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", text: "Welcome to Nexaluxe. Tell me what you’re finishing and I’ll help you find a good place to start." },
+    { role: "assistant", text: "I can search the current Nexaluxe catalogue for products, prices and listed availability. Ask for a category, name or SKU." },
   ]);
   const [launcherPosition, setLauncherPosition] = useState<Point | null>(null);
   const [panelPosition, setPanelPosition] = useState<Point | null>(null);
@@ -150,12 +153,20 @@ export default function NexaGuide() {
   }
 
   function getReply(question: string) {
-    const text = question.toLowerCase();
-    if (/door|entry|wood|steel/.test(text)) return "The catalogue currently includes steel exterior doors from KSh 55,000 and wooden door designs. Share the opening size and finish you like, and I can help organise the questions to confirm with the team.";
-    if (/tile|ceramic|bath|floor|wall|surface/.test(text)) return "For a tile or surface estimate, start with the room length and width plus the tile size you’re considering. I can help organise the measurements; exact pack coverage and wastage need to be confirmed for the product.";
-    if (/socket|switch|electrical|light|lighting/.test(text)) return "I can help you find the electrical fittings range. Share the room and fitting you need; ratings and installation details should be confirmed against the specific product and a qualified installer.";
-    if (/price|cost|budget|quote/.test(text)) return "I can show listed prices for the door products currently in this preview. Prices, stock, delivery and bulk quotes should be confirmed with Nexaluxe before you order.";
-    return "Tell me which room you’re working on, what you need (for example a door, lighting or electrical fittings), and any measurements or finish preferences. I’ll point you to a useful starting place.";
+    const text = question.toLowerCase().trim();
+    const words = text.split(/[^a-z0-9-]+/).filter((word) => word.length > 2 && !["the", "and", "for", "with", "how", "what", "show", "find", "price", "cost", "please"].includes(word));
+    const matches = catalogProducts.filter((product) => {
+      const searchable = `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.category}`.toLowerCase();
+      return words.some((word) => searchable.includes(word));
+    }).slice(0, 4);
+    if (matches.length) {
+      const listings = matches.map((product) => `${product.name}${product.sku ? ` (SKU ${product.sku})` : ""}: ${productPriceLabel(product)}${product.inStock ? ", listed available" : ", listed unavailable"}`).join(" · ");
+      return `${listings}. This comes from the catalogue; confirm current stock, dimensions and delivery with the Nexaluxe team.`;
+    }
+    if (/dimension|measurement|warranty|certif|install|technical|delivery fee|shipping/.test(text)) {
+      return "I can’t verify that detail from the catalogue. Please ask the Nexaluxe team to confirm the product specification, warranty or delivery arrangement.";
+    }
+    return `I couldn’t find a catalogue match for “${question.trim()}”. Try a product name, category or SKU, or open the shop to browse current listings.`;
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -213,13 +224,13 @@ export default function NexaGuide() {
             <div><h2 id="assistant-title">Nexa Guide</h2><span>Drag to move · Here to help you plan</span></div>
             <button className="icon-button" type="button" onClick={() => setOpen(false)} aria-label="Close assistant"><GuideIcon name="close" size={19} /></button>
           </div>
-          <div className="assistant-context"><span className="online-dot" /> Product guidance preview · Replies are scripted</div>
+          <div className="assistant-context"><span className="online-dot" /> Catalogue helper · live product listings</div>
           <div className="message-list" aria-live="polite">
             {messages.map((message, index) => <div className={`chat-message ${message.role}`} key={`${message.role}-${index}`}>{message.role === "assistant" && <span className="message-avatar"><GuideIcon name="robot" size={15} /></span>}<p>{message.text}</p></div>)}
           </div>
           {messages.length === 1 && <div className="suggested-prompts"><button type="button" onClick={() => setInput("Help me choose a door")}>Help me choose a door <GuideIcon name="arrow" size={13} /></button><button type="button" onClick={() => setInput("How do I estimate tiles for a room?")}>Plan tile quantities <GuideIcon name="arrow" size={13} /></button></div>}
           <form className="assistant-form" onSubmit={submit}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask about your project…" aria-label="Ask Nexa Guide" /><button type="submit" aria-label="Send message" disabled={!input.trim()}><GuideIcon name="arrow" size={18} /></button></form>
-          <p className="assistant-disclaimer">Preview guidance only. Confirm prices, stock and technical specifications with the Nexaluxe team.</p>
+          <p className="assistant-disclaimer">Answers use catalogue listings only. Technical details, stock and delivery need team confirmation.</p>
         </div>
       )}
     </>

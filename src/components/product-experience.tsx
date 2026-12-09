@@ -4,18 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/components/cart-context";
+import { useCatalog } from "@/components/catalog-provider";
 import { useContactDropdown } from "@/components/contact-dropdown";
 import { discountLabel, productPriceLabel, productPriceNote, productPricing, Product, products } from "@/data/catalog";
 import { MaterialSelect, ProductCard, RouteFooter, RouteHeader } from "@/components/commerce-ui";
 
-export default function ProductExperience({ product }: { product: Product }) {
+export default function ProductExperience({ product: initialProduct }: { product: Product }) {
+  const { products: catalogProducts } = useCatalog();
+  const product = catalogProducts.find((item) => item.id === initialProduct.id) ?? initialProduct;
   const { addItem } = useCart();
   const { openContact } = useContactDropdown();
   const [quantity, setQuantity] = useState(1);
   const [material, setMaterial] = useState("");
   const [materialError, setMaterialError] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const related = products.filter((item) => item.id !== product.id).slice(0, 4);
+  const related = catalogProducts.filter((item) => item.id !== product.id).slice(0, 4);
   const pricing = productPricing(product, material || undefined);
   const requiresMaterial = product.materialPrices.length > 0;
   const canOrder = product.inStock && pricing.price !== null;

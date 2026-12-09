@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useCart } from "@/components/cart-context";
+import { useCatalog } from "@/components/catalog-provider";
 import { useAccountModal } from "@/components/account-modal-context";
 import { useContactDropdown } from "@/components/contact-dropdown";
 import { openNexaGuide } from "@/components/nexa-guide";
@@ -129,13 +130,14 @@ export default function Storefront() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedMaterial, setSelectedMaterial] = useState("");
   const [selectedMaterialError, setSelectedMaterialError] = useState(false);
+  const { products: catalogProducts } = useCatalog();
   const { openAccount } = useAccountModal();
   const { openContact } = useContactDropdown();
   const { lines: cartLines, count: cartCount, subtotal: cartTotal, addItem, setQuantity, removeItem } = useCart();
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    const matches = products.filter((product) => {
+    const matches = catalogProducts.filter((product) => {
       const matchesCategory = activeCategory === "All" || product.category === activeCategory;
       const searchable = `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.category} ${product.description}`.toLowerCase();
       return matchesCategory && (!normalizedQuery || searchable.includes(normalizedQuery));
@@ -143,7 +145,7 @@ export default function Storefront() {
     const readyToOrder = matches.filter((product) => product.inStock && product.price !== null);
     const otherListings = matches.filter((product) => !product.inStock || product.price === null);
     return (activeCategory === "All" && !normalizedQuery ? readyToOrder : [...readyToOrder, ...otherListings]).slice(0, 4);
-  }, [activeCategory, query]);
+  }, [activeCategory, catalogProducts, query]);
 
   function openProduct(product: Product, material = "") {
     setSelectedMaterial(material);
@@ -184,6 +186,7 @@ export default function Storefront() {
           <CategoryMegaMenu id="electrical" label="Electrical" name="Electrical fittings" />
           <CategoryMegaMenu id="lighting" label="Lighting" name="Lighting" />
           <CategoryMegaMenu id="ceramics" label="Ceramics" name="Ceramics & surfaces" />
+          <Link href="/about">About</Link>
         </nav>
 
         <div className="header-actions">
@@ -219,6 +222,7 @@ export default function Storefront() {
           <Link href="/shop?category=Electrical">Electrical</Link>
           <Link href="/shop?category=Lighting">Lighting</Link>
           <Link href="/shop?category=Ceramics">Ceramics</Link>
+          <Link href="/about">About</Link>
         </nav>
 
         {mobileMenuOpen && (
@@ -229,6 +233,7 @@ export default function Storefront() {
             <Link href="/shop?category=Electrical" onClick={() => setMobileMenuOpen(false)}>Electrical <Icon name="arrow" size={15} /></Link>
             <Link href="/shop?category=Lighting" onClick={() => setMobileMenuOpen(false)}>Lighting <Icon name="arrow" size={15} /></Link>
             <Link href="/shop?category=Ceramics" onClick={() => setMobileMenuOpen(false)}>Ceramics <Icon name="arrow" size={15} /></Link>
+            <Link href="/about" onClick={() => setMobileMenuOpen(false)}>About Nexaluxe <Icon name="arrow" size={15} /></Link>
             <button className="mobile-nav-account" type="button" onClick={(event) => { setMobileMenuOpen(false); openAccount(event.currentTarget); }}>Sign in / create account <Icon name="arrow" size={15} /></button>
             <a href="#projects" onClick={() => setMobileMenuOpen(false)}>For your project <Icon name="arrow" size={15} /></a>
             <button className="mobile-nav-contact" type="button" onClick={(event) => { openContact(event.currentTarget); setMobileMenuOpen(false); }}>Talk to our team <Icon name="arrow" size={15} /></button>
@@ -249,7 +254,7 @@ export default function Storefront() {
               />
               {query && <button type="button" onClick={() => setQuery("")}>Clear</button>}
             </div>
-            <p>Search the current Nexaluxe product preview.</p>
+            <p>Search the current Nexaluxe catalogue.</p>
           </div>
         )}
       </header>
@@ -336,7 +341,7 @@ export default function Storefront() {
                     </article>
                   ))}
                 </div>
-                <div className="view-all-row"><Link className="text-button" href="/shop">Browse all {products.length} catalogue items <Icon name="arrow" size={16} /></Link></div>
+                <div className="view-all-row"><Link className="text-button" href="/shop">Browse all {catalogProducts.length} catalogue items <Icon name="arrow" size={16} /></Link></div>
               </>
             ) : (
               <div className="empty-products">
@@ -404,7 +409,7 @@ export default function Storefront() {
                   ))}
                 </div>
                 <div className="cart-summary"><div><span>Estimated subtotal</span><strong>{money(cartTotal)}</strong></div><p>Final pricing, availability, delivery and any selected options are confirmed before payment.</p>
-                  <Link className="button button-dark full-button" href="/checkout" onClick={() => setCartOpen(false)}>Continue to order inquiry <Icon name="arrow" size={17} /></Link>
+                  <Link className="button button-dark full-button" href="/checkout" onClick={() => setCartOpen(false)}>Continue to checkout <Icon name="arrow" size={17} /></Link>
                   <button className="continue-link" type="button" onClick={() => setCartOpen(false)}>Continue exploring</button>
                 </div>
               </>
