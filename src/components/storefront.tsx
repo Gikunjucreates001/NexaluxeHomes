@@ -382,10 +382,30 @@ export default function Storefront() {
             <button className="footer-chat-link" type="button" onClick={openNexaGuide}>Ask Nexa Guide <Icon name="arrow" size={15} /></button>
           </div>
           <div className="footer-links"><h3>Explore</h3><a href="#category-doors">Shop by category</a><a href="#featured">Featured pieces</a><a href="#projects">Project guidance</a></div>
-          <div className="footer-links"><h3>Get in touch</h3><a href={`tel:${nexaluxePhone.replaceAll(" ", "")}`}>Call {nexaluxePhone}</a><a href={`mailto:${nexaluxeEmail}`}>{nexaluxeEmail}</a><a href={`https://wa.me/${nexaluxeWhatsApp}`} target="_blank" rel="noreferrer">WhatsApp our team</a></div>
+          <div className="footer-links">
+            <h3>Get in touch</h3>
+            <a href={`tel:${nexaluxePhone.replaceAll(" ", "")}`}>Call {nexaluxePhone}</a>
+            <a href={`mailto:${nexaluxeEmail}`}>{nexaluxeEmail}</a>
+            <a href={`https://wa.me/${nexaluxeWhatsApp}`} target="_blank" rel="noreferrer">WhatsApp our team</a>
+            <div className="footer-socials">
+              <span className="footer-social-heading">Follow Nexaluxe</span>
+              <a className="footer-social-link" href="https://www.instagram.com/nexaluxehomes?fqnt=dTA3Y3Y2bXBndWhy" target="_blank" rel="noopener noreferrer" aria-label="Follow Nexaluxe Homes on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.7" cy="6.6" r=".8" fill="currentColor" stroke="none" /></svg>
+                Instagram
+              </a>
+              <a className="footer-social-link" href="https://www.tiktok.com/@nexaluxe.homes?_r=1&_t=ZS-9C474rC0FCz" target="_blank" rel="noopener noreferrer" aria-label="Follow Nexaluxe Homes on TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.1a4.2 4.2 0 1 1-3.3-4.1v3.3a1 1 0 1 0 0 .1V3h3.3c.2 2.6 1.6 4.3 4 4.8v3.3A9 9 0 0 1 14 9.5" /></svg>
+                TikTok
+              </a>
+            </div>
+          </div>
           <div className="footer-note"><span className="footer-mark">N.</span><p>Good details.<br />A home that feels right.</p></div>
         </div>
-        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Nexaluxe Homes</span><span>Built around the details that matter.</span></div>
+        <div className="shell footer-bottom">
+          <span>© {new Date().getFullYear()} Nexaluxe Homes</span>
+          <span>Built around the details that matter.</span>
+          <span className="footer-credit">Website designed and created by <a href="https://gikunjucreates.work.gd/" target="_blank" rel="noopener noreferrer">@GikunjuCreates</a></span>
+        </div>
       </footer>
 
       {cartOpen && (
