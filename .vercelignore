@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel/
+.nexaluxe-auth-review/
+out/
+dist/
+coverage/
+*.log
+.env*
+!.env.example
+next-env.d.ts.tmp
+*.tsbuildinfo

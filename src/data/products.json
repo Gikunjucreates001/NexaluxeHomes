@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "steel-exterior-door-2",
+    "name": "Steel Exterior Door",
+    "model": null,
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/41bbb9794c90fc09596d2775.png",
+    "price": 65000,
+    "regularPrice": 70000,
+    "sku": null,
+    "description": "Exterior steel door, 1200 × 2100 mm. Confirm frame, finish and opening direction with the Nexaluxe team.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "steel-exterior-door",
+    "name": "Steel Exterior Door",
+    "model": null,
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/90bf82580910e57922bb0e67.png",
+    "price": 55000,
+    "regularPrice": 60000,
+    "sku": null,
+    "description": "Exterior steel door, 1200 × 2100 mm. Confirm frame, finish and opening direction with the Nexaluxe team.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "heat-towel",
+    "name": "Heat Towel",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/c844f6e5aaf2e75b07be60c1.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "36",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "pipe",
+    "name": "Pipe",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/44c7509364e04e542cc6a34e.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "35",
+    "description": "600mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shataf",
+    "name": "Shataf",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/f11b33800cd18d8ff7de89db.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "34",
+    "description": "Handheld bathroom bidet spray fitting. Confirm finish, included fittings and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-8",
+    "name": "towel series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/ba93cebc3d5de712d6fa938d.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "33",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-7",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/f75b62cfb0d19c8ee4bce2be.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "32",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-6",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/25b68e9c6c51878d6c549bf5.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "31",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-5",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/f75b62cfb0d19c8ee4bce2be.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "30",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-4",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/cae7af9420fecb33268ac350.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "29",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-3",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/d0071b6d8a01313377bc416d.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "28",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shower-3",
+    "name": "Shower",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/7b18b82a75a747dd1e68c25c.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "27",
+    "description": "Bathroom shower fitting. Confirm finish, connection type and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "sink-mixer",
+    "name": "Sink Mixer",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/1d884403f13bd6d7844bb279.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "26",
+    "description": "Bathroom sink mixer fitting. Confirm tap configuration, finish and compatibility before ordering.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-mixer",
+    "name": "Wall Mixer",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/84e44a98bd4fb5038d6fb52b.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "25",
+    "description": "Bathroom wall mixer fitting. Confirm tap configuration, finish and compatibility before ordering.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "sus-stainless-basinfloor-mixer",
+    "name": "SUS stainless basin+floor mixer",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/26fd14167c1c51d566369173.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "24",
+    "description": "420*420mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "basin-led-mirror",
+    "name": "Basin + LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/f064a372e03129b4cadc2ca8.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "23",
+    "description": "450*450mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "basin-r",
+    "name": "Basin r",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/679e11e08e1e833a9452c53e.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "22",
+    "description": "Basin r for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror-4",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/48b5856333e2e3308ce12550.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "21",
+    "description": "600mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shower-2",
+    "name": "shower",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/33fac1ff3533be38b58e3255.png",
+    "price": 420,
+    "regularPrice": null,
+    "sku": "20",
+    "description": "Bathroom shower fitting. Confirm finish, connection type and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "shower",
+    "name": "Shower",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/40310e08f3d983f52831e94b.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "19",
+    "description": "Bathroom shower fitting. Confirm finish, connection type and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "floor-drain-2",
+    "name": "Floor Drain",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/d96772217923c20f16f79a45.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "18",
+    "description": "100*100mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "floor-drain",
+    "name": "Floor Drain",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/280db4648ee9afe8e0f985e0.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "17",
+    "description": "80*300mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series-2",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/497710183332bcdfa3f52775.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "16",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "towel-series",
+    "name": "Towel Series",
+    "model": null,
+    "category": "Bath fittings",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/d76ef421f1df18d35d3de35e.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "15",
+    "description": "Bathroom towel fitting for everyday use. Confirm style, dimensions and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-basin-3",
+    "name": "Wall-Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/5258c2c11012c37b64a555d7.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "14",
+    "description": "520mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "sink",
+    "name": "Sink",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/aacd1786532fcee32aff20cd.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "13",
+    "description": "780*430mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror-3",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/ecded7031e3e5863d480f7b9.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "12",
+    "description": "1000mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror-2",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/8c16d4a4aa55cba9c69f308d.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "11",
+    "description": "1200mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "two-piece-toilet",
+    "name": "Two Piece Toilet",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/76bac106e14cd452901e01b9.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "10",
+    "description": "Two Piece Toilet for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "cabinetled-mirror",
+    "name": "Cabinet+LED mirror",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/7c84ccc86a530d0d646f5f16.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "9",
+    "description": "800mm. Confirm finish, fit and current availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toiletbasin",
+    "name": "Toilet+Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/322ae98913bb450ac02938b3.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "8",
+    "description": "Toilet+Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toiletwall-hung-basin-2",
+    "name": "Toilet+Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/ce75acf99c48db4ddfb5af36.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "7",
+    "description": "Toilet+Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-basin-2",
+    "name": "Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/934cb2fc52070693bd71649d.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "6",
+    "description": "Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toilet-2",
+    "name": "Toilet",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/413c0fc76cf021285d6bc5d5.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "5",
+    "description": "Toilet for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toilet",
+    "name": "Toilet",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/7800f2e68dbdc4762c4ffc3c.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "4",
+    "description": "Toilet for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-basin",
+    "name": "Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/7d60732dd9cb80948f37a641.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "3",
+    "description": "Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "wall-hung-wc",
+    "name": "Wall-Hung Wc",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/a414756190d2763b6b862fa7.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "2",
+    "description": "Wall-Hung Wc for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "toiletwall-hung-basin",
+    "name": "Toilet+Wall Hung Basin",
+    "model": null,
+    "category": "Ceramics & surfaces",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/568ce355b8a97c451ac46118.png",
+    "price": null,
+    "regularPrice": null,
+    "sku": "1",
+    "description": "Toilet+Wall Hung Basin for your ceramics & surfaces finish. Confirm specifications, finish and availability with the Nexaluxe team.",
+    "inStock": false,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-25",
+    "name": "Modern Series Wooden Door NEX-25",
+    "model": "NEX-25",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/db92cf43ba245ccac8c077f3.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-25",
+    "description": "Premium wooden door model NEX-25. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-24",
+    "name": "Modern Series Wooden Door NEX-24",
+    "model": "NEX-24",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/d2081a72a7af07b60bca223a.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-24",
+    "description": "Premium wooden door model NEX-24. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-23",
+    "name": "Modern Series Wooden Door NEX-23",
+    "model": "NEX-23",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/415b550057a6d8f32c64d1a9.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-23",
+    "description": "Premium wooden door model NEX-23. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-22",
+    "name": "Modern Series Wooden Door NEX-22",
+    "model": "NEX-22",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/229a6d11d2dc315197f4061d.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-22",
+    "description": "Premium wooden door model NEX-22. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-21",
+    "name": "Modern Series Wooden Door NEX-21",
+    "model": "NEX-21",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/04fcc5ee1babdfc87c06ba9e.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-21",
+    "description": "Premium wooden door model NEX-21. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "modern-series-wooden-door-fdc-20",
+    "name": "Modern Series Wooden Door NEX-20",
+    "model": "NEX-20",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/b54eae3a944a97c167771042.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-20",
+    "description": "Premium wooden door model NEX-20. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-19",
+    "name": "Neutral Tones Wooden Door NEX-19",
+    "model": "NEX-19",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/ae720e31f541d89b5bccae4d.png",
+    "price": 19500,
+    "regularPrice": 21000,
+    "sku": "NEX-19",
+    "description": "Premium wooden door model NEX-19. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-18",
+    "name": "Classic Redwood Wooden Door NEX-18",
+    "model": "NEX-18",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/d21cccc666ec3629877dc058.png",
+    "price": 19500,
+    "regularPrice": 21000,
+    "sku": "NEX-18",
+    "description": "Premium wooden door model NEX-18. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-17",
+    "name": "Classic Redwood Wooden Door NEX-17",
+    "model": "NEX-17",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/8e5d0cffc62acd353ec76f96.png",
+    "price": 19500,
+    "regularPrice": 21000,
+    "sku": "NEX-17",
+    "description": "Premium wooden door model NEX-17. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-16",
+    "name": "Classic Redwood Wooden Door NEX-16",
+    "model": "NEX-16",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/a1210cc633a2f307ebd554b5.png",
+    "price": 19500,
+    "regularPrice": 21000,
+    "sku": "NEX-16",
+    "description": "Premium wooden door model NEX-16. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "classic-redwood-wooden-door-fdc-15",
+    "name": "Classic Redwood Wooden Door NEX-15",
+    "model": "NEX-15",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/de1263840ba815aafe8d43b6.png",
+    "price": 19500,
+    "regularPrice": 21000,
+    "sku": "NEX-15",
+    "description": "Premium wooden door model NEX-15. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [],
+    "materialPrices": []
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-14",
+    "name": "Neutral Tones Wooden Door NEX-14",
+    "model": "NEX-14",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/ff1d93e1295d1a505774151b.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-14",
+    "description": "Premium wooden door model NEX-14. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-13",
+    "name": "Neutral Tones Wooden Door NEX-13",
+    "model": "NEX-13",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/c2480a410b019009f48ac648.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-13",
+    "description": "Premium wooden door model NEX-13. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-12",
+    "name": "Neutral Tones Wooden Door NEX-12",
+    "model": "NEX-12",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/253904544e0897c6faa98b9a.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-12",
+    "description": "Premium wooden door model NEX-12. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-nex-11",
+    "name": "Neutral Tones Wooden Door NEX-11",
+    "model": "NEX-11",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/fba389417fc38ce3e16c44f3.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-11",
+    "description": "Premium wooden door model NEX-11. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "neutral-tones-wooden-door-fdc-10",
+    "name": "Neutral Tones Wooden Door NEX-10",
+    "model": "NEX-10",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/b4e477c366e1ded77548fc75.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-10",
+    "description": "Premium wooden door model NEX-10. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "italian-walnut-wooden-door-fdc-09",
+    "name": "Italian Walnut Wooden Door NEX-09",
+    "model": "NEX-09",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/ec150c9065531efbe6dda79c.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-09",
+    "description": "Premium wooden door model NEX-09. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "italian-walnut-wooden-door-fdc-08",
+    "name": "Italian Walnut Wooden Door NEX-08",
+    "model": "NEX-08",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/d53d6d75737a1c487180b307.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-08",
+    "description": "Premium wooden door model NEX-08. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-walnut-wooden-door-fdc-07",
+    "name": "Aige Walnut Wooden Door NEX-07",
+    "model": "NEX-07",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/6f2331cc7eec8b62f35da1f7.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-07",
+    "description": "Premium wooden door model NEX-07. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-walnut-wooden-door-fdc-06",
+    "name": "Aige Walnut Wooden Door NEX-06",
+    "model": "NEX-06",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/4ae5c0a1c3d99887360a3e60.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-06",
+    "description": "Premium wooden door model NEX-06. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-walnut-wooden-door-fdc-05",
+    "name": "Aige Walnut Wooden Door NEX-05",
+    "model": "NEX-05",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/3c8ba8bcf803646794057b4a.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-05",
+    "description": "Premium wooden door model NEX-05. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "light-grey-wooden-door-fdc-04",
+    "name": "Light Grey Wooden Door NEX-04",
+    "model": "NEX-04",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/fba389417fc38ce3e16c44f3.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-04",
+    "description": "Premium wooden door model NEX-04. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-oak-wooden-door-fdc-03",
+    "name": "Aige Oak Wooden Door NEX-03",
+    "model": "NEX-03",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/3c8ba8bcf803646794057b4a.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-03",
+    "description": "Premium wooden door model NEX-03. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "aige-oak-wooden-door-fdc-02",
+    "name": "Aige Oak Wooden Door NEX-02",
+    "model": "NEX-02",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/4ae5c0a1c3d99887360a3e60.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-02",
+    "description": "Premium wooden door model NEX-02. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  },
+  {
+    "id": "fdc-wooden-door-fdc-01",
+    "name": "FDC Wooden Door NEX-01",
+    "model": "NEX-01",
+    "category": "Doors",
+    "image": "https://gkxhhhqvoonemufmjhgp.supabase.co/storage/v1/object/public/nexaluxe-products/229a6d11d2dc315197f4061d.png",
+    "price": 25000,
+    "regularPrice": 26000,
+    "sku": "NEX-01",
+    "description": "Premium wooden door model NEX-01. Choose Solid or Semi-Solid where offered; confirm dimensions, finish and availability before ordering.",
+    "inStock": true,
+    "materials": [
+      "Solid",
+      "Semi-Solid"
+    ],
+    "materialPrices": [
+      {
+        "regularPrice": 29000,
+        "price": 28800,
+        "name": "Solid"
+      },
+      {
+        "regularPrice": 26000,
+        "price": 25000,
+        "name": "Semi-Solid"
+      }
+    ]
+  }
+]

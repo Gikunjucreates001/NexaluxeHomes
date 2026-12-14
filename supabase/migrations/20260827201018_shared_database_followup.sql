@@ -1,0 +1,4 @@
+-- This pre-existing Supabase project already records this migration as applied.
+-- Its source belongs to a separate app sharing the database and is intentionally
+-- not copied into Nexaluxe Homes. This stub keeps the histories aligned without
+-- changing or exposing that app's schema or data.
