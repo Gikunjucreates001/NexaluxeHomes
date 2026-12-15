@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/client";
 
 type AccountMode = "signin" | "create";
 type CustomerProfile = {
-  userId: string;
   fullName: string;
   phoneNumber: string;
   town: string;
@@ -39,7 +38,6 @@ export default function AccountExperience({ open, anchor, accountEmail, onSignOu
   const [profile, setProfile] = useState<CustomerProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileBusy, setProfileBusy] = useState(false);
-  const [copiedUid, setCopiedUid] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -61,14 +59,13 @@ export default function AccountExperience({ open, anchor, accountEmail, onSignOu
     setProfileLoading(true);
     void supabase.auth.getUser().then((result: { data: { user: unknown }; error: unknown }) => {
       if (!active) return;
-      const user = result.data?.user as { id: string; email?: string; user_metadata?: Record<string, unknown> } | null;
+      const user = result.data?.user as { email?: string; user_metadata?: Record<string, unknown> } | null;
       if (result.error || !user) {
         setProfile(null);
         setNotice("We couldn’t load your account details. Please sign in again.");
       } else {
         const metadata = user.user_metadata ?? {};
         setProfile({
-          userId: user.id,
           fullName: String(metadata.full_name ?? metadata.name ?? ""),
           phoneNumber: String(metadata.phone_number ?? ""),
           town: String(metadata.town ?? ""),
@@ -246,7 +243,6 @@ export default function AccountExperience({ open, anchor, accountEmail, onSignOu
         return;
       }
       setProfile({
-        userId: data.user?.id ?? profile.userId,
         fullName,
         phoneNumber,
         town,
@@ -258,17 +254,6 @@ export default function AccountExperience({ open, anchor, accountEmail, onSignOu
       setNotice("We couldn’t reach the account service. Please try again shortly.");
     } finally {
       setProfileBusy(false);
-    }
-  }
-
-  async function copyUserId() {
-    if (!profile?.userId) return;
-    try {
-      await navigator.clipboard.writeText(profile.userId);
-      setCopiedUid(true);
-      window.setTimeout(() => setCopiedUid(false), 1800);
-    } catch {
-      setNotice("Your account ID is shown below. Select and copy it from the account details.");
     }
   }
 
@@ -301,8 +286,6 @@ export default function AccountExperience({ open, anchor, accountEmail, onSignOu
             {profileLoading ? <p className="account-profile-loading" role="status">Loading account details…</p> : profile ? <>
               <div className="account-profile-identity">
                 <span>Email address</span><strong>{accountEmail}</strong>
-                <span>Customer ID</span>
-                <div className="account-profile-uid"><code>{profile.userId}</code><button type="button" onClick={() => void copyUserId()} aria-label="Copy customer ID">{copiedUid ? "Copied" : "Copy ID"}</button></div>
               </div>
               <form className="account-profile-form" onSubmit={saveProfile}>
                 <label>Full name<input name="profileName" autoComplete="name" defaultValue={profile.fullName} required /></label>

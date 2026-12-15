@@ -66,7 +66,21 @@ export async function getGuideInstructions() {
 }
 
 type OfferRow = { id: string; title: string; description: string; kind: "sale" | "flash_sale" | "clearance"; product_id: string | null; product_ids?: string[] | null; target_category?: string | null; discount_percent: number | string; starts_at: string; ends_at: string | null; is_active: boolean };
-export type GuideProduct = { id: string; name: string; category: string; sku: string | null; description: string; priceLabel: string; inStock: boolean; url: string; keywords: string };
+export type GuideProduct = {
+  id: string;
+  name: string;
+  model: string | null;
+  category: string;
+  sku: string | null;
+  description: string;
+  priceLabel: string;
+  regularPriceLabel: string;
+  materials: string[];
+  materialPrices: Array<{ name: string; price: number; regularPrice: number }>;
+  inStock: boolean;
+  url: string;
+  keywords: string;
+};
 
 export async function getGuideProducts(question: string): Promise<GuideProduct[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -106,7 +120,29 @@ export async function getGuideProducts(question: string): Promise<GuideProduct[]
     } : product;
     const search = `${product.name} ${product.model ?? ""} ${product.category} ${product.sku ?? ""} ${product.description} ${product.materials.join(" ")}`.toLowerCase();
     const score = terms.reduce((total, term) => total + (search.includes(term) ? (product.name.toLowerCase().includes(term) ? 4 : 1) : 0) + (synonyms[term]?.some((synonym) => search.includes(synonym)) ? 2 : 0), 0);
-    return { score, value: { id: product.id, name: product.name, category: product.category, sku: product.sku, description: product.description, priceLabel: productPriceLabel(listed), inStock: product.inStock, url: `/products/${encodeURIComponent(product.id)}`, keywords: search.slice(0, 500) } };
+    const regularPriceLabel = product.materialPrices.length
+      ? (() => {
+        const regular = product.materialPrices.map((option) => option.regularPrice);
+        const low = Math.min(...regular);
+        const high = Math.max(...regular);
+        return low === high ? `KSh ${new Intl.NumberFormat("en-KE").format(low)}` : `KSh ${new Intl.NumberFormat("en-KE").format(low)} – KSh ${new Intl.NumberFormat("en-KE").format(high)}`;
+      })()
+      : product.regularPrice === null ? "Not listed" : `KSh ${new Intl.NumberFormat("en-KE").format(product.regularPrice)}`;
+    return { score, value: {
+      id: product.id,
+      name: product.name,
+      model: product.model ?? null,
+      category: product.category,
+      sku: product.sku,
+      description: product.description,
+      priceLabel: productPriceLabel(listed),
+      regularPriceLabel,
+      materials: product.materials,
+      materialPrices: product.materialPrices,
+      inStock: product.inStock,
+      url: `/products/${encodeURIComponent(product.id)}`,
+      keywords: search.slice(0, 500),
+    } };
   });
   return scored.filter((item) => item.score > 0).sort((a, b) => b.score - a.score).slice(0, 5).map((item) => item.value);
 }

@@ -97,7 +97,7 @@ export function DoorMegaMenu() {
             <div className="door-mega-heading"><div><p className="door-mega-overline">Choose a style</p><h2>{activeFamily} doors</h2></div><Link href={`/shop?category=Doors&family=${doorFamilySlug(activeFamily)}`}>Shop this style <span>→</span></Link></div>
             <div className="door-mega-product-grid">
               {familyProducts.slice(0, 4).map((product) => (
-                <Link className={preview?.id === product.id ? "door-mega-product active" : "door-mega-product"} href={`/products/${product.id}`} key={product.id} onMouseEnter={() => setPreviewId(product.id)} onFocus={() => setPreviewId(product.id)}>
+                <Link className={preview?.id === product.id ? "door-mega-product active" : "door-mega-product"} href={`/products/${encodeURIComponent(product.id)}`} key={product.id} onMouseEnter={() => setPreviewId(product.id)} onFocus={() => setPreviewId(product.id)}>
                   <span className="door-mega-thumb"><Image src={product.image} alt="" fill sizes="(max-width: 1100px) 18vw, 150px" /></span>
                   <span className="door-mega-product-name">{product.name}</span>
                   <span className="door-mega-product-price">{product.priceLabel}</span>
@@ -105,7 +105,7 @@ export function DoorMegaMenu() {
               ))}
             </div>
           </div>
-          {preview && <Link className="door-mega-preview" href={`/products/${preview.id}`}>
+          {preview && <Link className="door-mega-preview" href={`/products/${encodeURIComponent(preview.id)}`}>
             <span className="door-mega-preview-image"><Image src={preview.image} alt={preview.name} fill sizes="(max-width: 1100px) 25vw, 260px" /></span>
             <span className="door-mega-preview-caption">Quick preview · {preview.model ?? "Door design"}</span>
             <strong>{preview.name}</strong><span>{preview.priceLabel}</span>
@@ -177,13 +177,13 @@ export function CategoryMegaMenu({ id, label, name }: { id: string; label: strin
           </div>
           <div className="category-mega-products">
             {range.length ? range.map((product) => (
-              <Link className={preview?.id === product.id ? "category-mega-product active" : "category-mega-product"} href={`/products/${product.id}`} key={product.id} onMouseEnter={() => setPreviewId(product.id)} onFocus={() => setPreviewId(product.id)}>
+              <Link className={preview?.id === product.id ? "category-mega-product active" : "category-mega-product"} href={`/products/${encodeURIComponent(product.id)}`} key={product.id} onMouseEnter={() => setPreviewId(product.id)} onFocus={() => setPreviewId(product.id)}>
                 <span className="category-mega-image"><Image src={product.image} alt="" fill sizes="(max-width: 1100px) 25vw, 210px" /></span>
                 <strong>{product.name}</strong><small>{product.priceLabel} · {product.inStock ? "Confirm availability" : "Currently unavailable"}</small>
               </Link>
             )) : <div className="category-mega-empty"><Image src={category?.image ?? "/nexaluxe-logo-transparent.png"} alt="" fill sizes="(max-width: 1100px) 34vw, 300px" /><span>{categoryProducts.length ? `No listed ${subgroups.find((item) => item.query === activeSubgroup)?.label.toLowerCase() ?? "items"} yet.` : "New pieces are being added to this range."}</span><button type="button" onClick={(event) => openContact(event.currentTarget)}>Ask about this range <b aria-hidden="true">↗</b></button></div>}
           </div>
-          {preview && <Link className="door-mega-preview category-mega-preview" href={`/products/${preview.id}`}>
+          {preview && <Link className="door-mega-preview category-mega-preview" href={`/products/${encodeURIComponent(preview.id)}`}>
             <span className="door-mega-preview-image"><Image src={preview.image} alt={preview.name} fill sizes="(max-width: 1100px) 25vw, 260px" /></span>
             <span className="door-mega-preview-caption">Quick preview · {preview.sku ?? label}</span>
             <strong>{preview.name}</strong><span>{preview.priceLabel}</span>
@@ -314,7 +314,7 @@ export function ProductCardActions({
   if (product.price === null) {
     return onDetails
       ? <button className="product-option-button" type="button" onClick={() => onDetails()}>Request price <span aria-hidden="true">→</span></button>
-      : <Link className="product-option-button" href={`/products/${product.id}`}>Request price <span aria-hidden="true">→</span></Link>;
+      : <Link className="product-option-button" href={`/products/${encodeURIComponent(product.id)}`}>Request price <span aria-hidden="true">→</span></Link>;
   }
   return <button className="add-button" type="button" onClick={onAdd} aria-label={`${added ? "Added" : "Add"} ${product.name} to cart`} title={added ? "Added to cart" : "Add to cart"}>{added ? "✓" : "+"}</button>;
 }
@@ -353,7 +353,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="product-card">
-      <Link className="product-image-button" href={`/products/${product.id}`} aria-label={`View ${product.name}`}>
+      <Link className="product-image-button" href={`/products/${encodeURIComponent(product.id)}`} aria-label={`View ${product.name}`}>
         <div className="product-image-wrap">
           <Image src={product.image} alt={product.name} fill sizes="(max-width: 700px) 80vw, 30vw" />
           <span className="product-tag">{product.tag}</span>
@@ -362,7 +362,7 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <div className="product-meta">
         <div className="product-category">{product.category} {product.model && <span>· {product.model}</span>}</div>
-        <Link className="product-title product-title-link" href={`/products/${product.id}`}>{product.name}</Link>
+        <Link className="product-title product-title-link" href={`/products/${encodeURIComponent(product.id)}`}>{product.name}</Link>
         <span className="product-sku">SKU {product.sku ?? "Not listed"}</span>
         <div className="product-buy-row">
           <div className="product-price-stack"><strong>{product.priceLabel}</strong>{product.priceNote && <del className="price-original">{product.priceNote.replace(/^Was\s+/, "")}</del>}{product.promotion && <span className="product-promotion-note"><b>{product.promotion.title}</b>{product.promotion.description && ` · ${product.promotion.description}`}</span>}</div>

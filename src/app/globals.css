@@ -957,9 +957,6 @@ h1, h2, h3 { font-family: var(--font-sans); }
 .account-profile-identity { display: grid; gap: 5px; margin: 14px 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
 .account-profile-identity > span { color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .035em; }
 .account-profile-identity > strong { overflow-wrap: anywhere; margin-bottom: 5px; font-size: 12px; }
-.account-profile-uid { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.account-profile-uid code { min-width: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 10px; line-height: 1.5; }
-.account-profile-uid button { flex: 0 0 auto; padding: 6px 8px; color: var(--gold-dark); border: 1px solid var(--line); border-radius: 7px; background: var(--paper); font: inherit; font-size: 10px; font-weight: 650; cursor: pointer; }
 .account-profile-form { display: grid; gap: 11px; }
 .account-profile-form label, .account-profile-grid label { min-width: 0; display: grid; gap: 6px; color: #514a40; font-size: 11px; font-weight: 600; }
 .account-profile-form input { width: 100%; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #ddd8cf; border-radius: 9px; outline-color: #c8a45b; background: #fff; font: inherit; font-size: 13px; }
@@ -1177,6 +1174,30 @@ html[data-theme="dark"] .category-mega-copy > p:not(.door-mega-overline), html[d
 html[data-theme="dark"] .product-image-wrap, html[data-theme="dark"] .cart-line-image, html[data-theme="dark"] .modal-product-image,
 html[data-theme="dark"] .product-detail-image, html[data-theme="dark"] .cart-page-image, html[data-theme="dark"] .category-shelf-door-image,
 html[data-theme="dark"] .explore-door-image { background-color: #f2f0eb; }
+
+/* Every catalogue card and detail frame shows the complete product photo. */
+.product-card { position: relative; }
+.product-image-button { position: relative; overflow: visible; border-radius: 12px; }
+.product-image-wrap { aspect-ratio: .84 / 1; overflow: hidden; background: #f2f0eb; transition: box-shadow .28s ease, background-color .28s ease; }
+.product-image-wrap > img { object-fit: contain !important; object-position: center; padding: clamp(8px, 1.4vw, 16px); mix-blend-mode: normal !important; filter: none !important; opacity: 1 !important; transform: translateZ(0); transition: transform .35s cubic-bezier(.2,.75,.25,1); }
+.product-card:hover, .product-card:focus-within { z-index: 4; }
+.product-image-button:hover .product-image-wrap, .product-image-button:focus-visible .product-image-wrap { box-shadow: 0 12px 28px rgba(35,31,26,.15); }
+.product-image-button:hover .product-image-wrap > img, .product-image-button:focus-visible .product-image-wrap > img { transform: scale(1.025); }
+.product-image-wrap .product-tag, .product-image-wrap .sale-tag { z-index: 5; }
+.product-detail-image { height: min(76vh, 820px); min-height: 520px; background: #f2f0eb; }
+.product-detail-image > img { object-fit: contain !important; object-position: center; padding: clamp(14px, 2.4vw, 28px); mix-blend-mode: normal !important; filter: none !important; opacity: 1 !important; }
+.product-detail-image .product-tag, .product-detail-image .sale-tag { z-index: 5; max-width: calc(100% - 32px); }
+html[data-theme="dark"] .product-image-wrap, html[data-theme="dark"] .product-detail-image { background: #f2f0eb; }
+@media (max-width: 760px) {
+  .product-image-wrap { aspect-ratio: .82 / 1; }
+  .product-detail-image { width: 100%; height: min(112vw, 560px); min-height: 370px; aspect-ratio: auto; }
+  .product-detail-image > img { padding: 12px; }
+  .product-detail-image .product-tag { top: 12px; left: 12px; }
+  .product-detail-image .sale-tag { top: 12px; right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-image-wrap, .product-image-wrap > img { transition: none; }
+}
 
 /* Checkout: address, pickup and coupon selection. */
 .checkout-stepper { display: flex; align-items: center; gap: 12px; margin: 27px 0 29px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

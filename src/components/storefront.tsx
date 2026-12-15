@@ -275,7 +275,7 @@ export default function Storefront() {
               {shelf.id === "doors" ? (
                 <div className="category-shelf-door-gallery">
                   {featuredDoorModels.map((product) => (
-                    <Link className="category-shelf-door-card" href={`/products/${product.id}`} key={product.id} aria-label={`View ${product.name}`}>
+                    <Link className="category-shelf-door-card" href={`/products/${encodeURIComponent(product.id)}`} key={product.id} aria-label={`View ${product.name}`}>
                       <span className="category-shelf-door-image"><Image src={product.image} alt={product.name} fill sizes="(max-width: 760px) 30vw, 18vw" /></span>
                       <ProductPromotionBadge product={product} />
                       <span className="category-shelf-door-caption">{product.model}</span>
@@ -332,7 +332,7 @@ export default function Storefront() {
                       </button>
                       <div className="product-meta">
                         <div className="product-category">{product.category} {product.model && <span>· {product.model}</span>}</div>
-                        <Link className="product-title product-title-link" href={`/products/${product.id}`}>{product.name}</Link>
+                        <Link className="product-title product-title-link" href={`/products/${encodeURIComponent(product.id)}`}>{product.name}</Link>
                         <span className="product-sku">SKU {product.sku ?? "Not listed"}</span>
                         <div className="product-buy-row">
                           <div className="product-price-stack"><strong>{product.priceLabel}</strong>{product.priceNote && <del className="price-original">{product.priceNote.replace(/^Was\s+/, "")}</del>}{product.promotion && <span className="product-promotion-note"><b>{product.promotion.title}</b>{product.promotion.description && ` · ${product.promotion.description}`}</span>}</div>

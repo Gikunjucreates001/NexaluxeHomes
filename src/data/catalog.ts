@@ -182,7 +182,7 @@ export function productFromDatabase(row: CatalogProductRow): Product {
     name: row.name,
     model: row.model,
     category: row.category,
-    image: row.image_url,
+    image: row.image_url?.trim() || "/nexaluxe-logo-transparent.png",
     price: row.price === null ? null : Number(row.price),
     regularPrice: row.regular_price === null ? null : Number(row.regular_price),
     sku: row.sku,

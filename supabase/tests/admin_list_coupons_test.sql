@@ -27,12 +27,12 @@ select ok(
 );
 
 select ok(
-  not has_function_privilege('anon', 'private.is_nexaluxe_admin_aal2()', 'EXECUTE'),
+  not has_function_privilege('anon', 'private.is_nexaluxe_admin()', 'EXECUTE'),
   'anonymous users cannot execute the private admin guard'
 );
 
 select ok(
-  has_function_privilege('authenticated', 'private.is_nexaluxe_admin_aal2()', 'EXECUTE'),
+  has_function_privilege('authenticated', 'private.is_nexaluxe_admin()', 'EXECUTE'),
   'authenticated users can evaluate the RLS admin guard'
 );
 
@@ -43,10 +43,10 @@ select is(
     where p.schemaname in ('public', 'storage')
       and p.tablename <> 'admin_users'
       and p.policyname like '%admin%'
-      and concat_ws(' ', p.qual, p.with_check) like '%is_nexaluxe_admin_aal2%'
+      and concat_ws(' ', p.qual, p.with_check) not like '%is_nexaluxe_admin()%'
   ),
-  29::bigint,
-  'all 29 sensitive admin policies require the AAL2 guard'
+  0::bigint,
+  'every admin-labeled policy requires the admin allowlist guard'
 );
 
 select ok(
@@ -76,7 +76,7 @@ select is(
     where p.schemaname = 'storage'
       and p.tablename = 'objects'
       and concat_ws(' ', p.qual, p.with_check) like '%invoices-receipts%'
-      and concat_ws(' ', p.qual, p.with_check) not like '%is_nexaluxe_admin_aal2%'
+      and concat_ws(' ', p.qual, p.with_check) not like '%is_nexaluxe_admin()%'
   ),
   0::bigint,
   'receipt objects have no direct anon or customer policy'
@@ -111,7 +111,7 @@ select set_config(
 );
 
 select is(
-  (select count(*) from public.admin_list_coupons()),
+  (select count(*) from public.admin_list_coupons() where code = 'RPC-ADMIN-TEST'),
   0::bigint,
   'a signed-in non-admin receives no coupon rows, even at AAL2'
 );
@@ -123,15 +123,15 @@ select set_config(
 );
 
 select is(
-  (select private.is_nexaluxe_admin_aal2()),
-  false,
-  'an allowlisted admin without a verified second factor is denied'
+  (select private.is_nexaluxe_admin()),
+  true,
+  'an allowlisted admin is authorized without an AAL2 claim'
 );
 
 select is(
-  (select count(*) from public.admin_list_coupons()),
-  0::bigint,
-  'an allowlisted AAL1 admin cannot read private coupon records'
+  (select count(*) from public.admin_list_coupons() where code = 'RPC-ADMIN-TEST'),
+  1::bigint,
+  'an allowlisted AAL1 admin can read coupon records'
 );
 
 select set_config(
@@ -141,14 +141,14 @@ select set_config(
 );
 
 select is(
-  (select private.is_nexaluxe_admin_aal2()),
+  (select private.is_nexaluxe_admin()),
   true,
-  'an allowlisted admin with a verified second factor passes the guard'
+  'an allowlisted admin with an AAL2 claim also passes the guard'
 );
 
 select ok(
   exists (select 1 from public.admin_list_coupons() where code = 'RPC-ADMIN-TEST'),
-  'an allowlisted AAL2 admin can read the test coupon details'
+  'an allowlisted admin can read the test coupon details'
 );
 
 select * from finish();

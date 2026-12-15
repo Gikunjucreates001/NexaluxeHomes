@@ -21,8 +21,8 @@ export default function CartExperience() {
             <section className="cart-page-lines" aria-label="Cart items">
               {lines.map(({ product, quantity, option, key, unitPrice }) => (
                 <article className="cart-page-line" key={key}>
-                  <Link className="cart-page-image" href={`/products/${product.id}`}><Image src={product.image} alt={product.name} fill sizes="(max-width: 700px) 24vw, 150px" /></Link>
-                  <div className="cart-page-info"><span className="product-category">{product.category} {product.model && `· ${product.model}`}</span><Link href={`/products/${product.id}`} className="cart-page-product-name">{product.name}</Link><small>SKU {product.sku ?? "Not listed"}</small>{option && <small className="cart-selected-option">Material: {option}</small>}<strong>{money(unitPrice)}</strong></div>
+                  <Link className="cart-page-image" href={`/products/${encodeURIComponent(product.id)}`}><Image src={product.image} alt={product.name} fill sizes="(max-width: 700px) 24vw, 150px" /></Link>
+                  <div className="cart-page-info"><span className="product-category">{product.category} {product.model && `· ${product.model}`}</span><Link href={`/products/${encodeURIComponent(product.id)}`} className="cart-page-product-name">{product.name}</Link><small>SKU {product.sku ?? "Not listed"}</small>{option && <small className="cart-selected-option">Material: {option}</small>}<strong>{money(unitPrice)}</strong></div>
                   <div className="cart-page-actions"><div className="quantity-control"><button type="button" aria-label={`Decrease ${product.name} quantity`} onClick={() => setQuantity(key, quantity - 1)}>−</button><span>{quantity}</span><button type="button" aria-label={`Increase ${product.name} quantity`} onClick={() => setQuantity(key, quantity + 1)}>+</button></div><button className="remove-line" type="button" onClick={() => removeItem(key)}>Remove</button></div>
                   <strong className="cart-line-total">{money(unitPrice * quantity)}</strong>
                 </article>
