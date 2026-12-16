@@ -116,7 +116,28 @@ async function generateReply(body: Record<string, unknown>, apiKey: string) {
     signal: AbortSignal.timeout(14_000),
   });
 
-  if (!response.ok) return json({ error: response.status === 429 ? "Nexa Guide is receiving too many requests. Please try again shortly." : "Nexa Guide is temporarily unavailable. Please try again shortly." }, response.status === 429 ? 429 : 503);
+  if (!response.ok) {
+    const upstreamError: unknown = await response.json().catch(() => null);
+    const errorObject = upstreamError && typeof upstreamError === "object"
+      ? (upstreamError as { error?: Record<string, unknown> }).error
+      : undefined;
+    const details = Array.isArray(errorObject?.details) ? errorObject.details : [];
+    const diagnostic = {
+      httpStatus: response.status,
+      code: typeof errorObject?.code === "number" ? errorObject.code : null,
+      status: text(errorObject?.status, 80) || null,
+      reasons: details.flatMap((item) => item && typeof item === "object" && typeof (item as Record<string, unknown>).reason === "string" ? [text((item as Record<string, unknown>).reason, 120)] : []).slice(0, 4),
+      services: details.flatMap((item) => item && typeof item === "object" && typeof ((item as Record<string, unknown>).metadata as Record<string, unknown> | undefined)?.service === "string" ? [text(((item as Record<string, unknown>).metadata as Record<string, unknown>).service, 120)] : []).slice(0, 4),
+    };
+    console.error("Nexa Guide Gemini upstream request failed.", diagnostic);
+    return json({
+      error: response.status === 429 ? "Nexa Guide is receiving too many requests. Please try again shortly." : "Nexa Guide is temporarily unavailable. Please try again shortly.",
+      code: "upstream_error",
+      upstreamStatus: response.status,
+      upstreamCode: diagnostic.code,
+      upstreamReasons: diagnostic.reasons,
+    }, response.status === 429 ? 429 : 503);
+  }
   const result: unknown = await response.json().catch(() => null);
   if (!result || typeof result !== "object") return json({ error: "Nexa Guide couldn’t prepare a reply just now." }, 503);
   const candidates = (result as { candidates?: unknown }).candidates;
@@ -154,7 +175,8 @@ Deno.serve(async (request) => {
 
   try {
     return await generateReply(body, geminiKey);
-  } catch {
-    return json({ error: "Nexa Guide is temporarily unavailable. Please try again shortly." }, 503);
+  } catch (error) {
+    console.error("Nexa Guide Gemini request could not complete.", { type: error instanceof Error ? error.name : "UnknownError" });
+    return json({ error: "Nexa Guide is temporarily unavailable. Please try again shortly.", code: "upstream_unavailable" }, 503);
   }
 });
