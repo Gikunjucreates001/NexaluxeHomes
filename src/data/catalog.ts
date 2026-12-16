@@ -205,29 +205,6 @@ export function productFromDatabase(row: CatalogProductRow): Product {
   };
 }
 
-export function doorFamily(productOrName: Product | string) {
-  const name = typeof productOrName === "string" ? productOrName : productOrName.name;
-  return name.replace(/\s+(?:wooden\s+)?door(?:\s+.*)?$/i, "").trim() || "Other doors";
-}
-
-export const doorFamilies = Array.from(
-  new Set(products.filter((product) => product.category === "Doors").map(doorFamily)),
-);
-
-export function doorFamilySlug(family: string) {
-  return family.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-export function normalizeDoorFamily(value?: string) {
-  if (!value) return undefined;
-  const normalized = value.toLowerCase();
-  return doorFamilies.find((family) => family.toLowerCase() === normalized || doorFamilySlug(family) === normalized);
-}
-
-export function productsForDoorFamily(family?: string) {
-  return products.filter((product) => product.category === "Doors" && (!family || doorFamily(product) === family));
-}
-
 export function productsForCategory(category: string) {
   return products.filter((product) => product.category.toLowerCase() === category.toLowerCase());
 }

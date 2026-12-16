@@ -691,11 +691,12 @@ body { background: #fff; }
 .door-mega-nav { position: static; }
 .door-mega-panel { position: absolute; top: calc(100% - 1px); left: 0; z-index: 45; width: 100%; padding: 25px max(32px, calc((100vw - 1320px) / 2)) 28px; color: var(--ink); background: #fffdf9; border-top: 1px solid #ece5da; box-shadow: 0 18px 34px rgba(34,29,24,.14); animation: mega-panel-in .2s ease both; }
 .door-mega-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 248px; gap: 24px; max-width: 1320px; margin: 0 auto; }
-.door-mega-families { padding-right: 18px; border-right: 1px solid var(--line); }
+.door-mega-families { padding: 9px 18px 9px 0; border-right: 1px solid var(--line); }
 .door-mega-overline { margin: 0 0 13px; color: #837863; font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.door-mega-families h2 { margin: 0 0 12px; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.door-mega-intro { margin: 0 0 13px; color: #6f6961; font-size: 11px; line-height: 1.65; }
 .door-mega-all { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; padding: 9px 10px; color: #29231d; background: #f2ebdd; font-size: 11px; font-weight: 700; }
 .door-mega-all span, .door-mega-heading > a span { color: var(--gold-dark); }
-.door-mega-family-list { display: grid; gap: 2px; }
 .door-family-link { min-height: 29px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 9px; color: #514a40; font-size: 10px; transition: background .18s ease, color .18s ease; }
 .door-family-link:hover, .door-family-link.active { color: #75591f; background: #f5f0e6; }
 .door-family-link small { color: #928b80; font-size: 9px; }

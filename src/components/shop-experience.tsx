@@ -4,17 +4,16 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { RouteFooter, RouteHeader, ProductCard } from "@/components/commerce-ui";
 import { useCatalog } from "@/components/catalog-provider";
-import { doorFamily, doorFamilySlug, normalizeDoorFamily, nexaluxeWhatsApp } from "@/data/catalog";
+import { nexaluxeWhatsApp } from "@/data/catalog";
 
 function normalizeFilter(value: string, categories: Array<{ name: string; slug: string }>) {
   const normalized = value.toLowerCase();
   return categories.find((category) => category.name.toLowerCase() === normalized || category.slug === normalized)?.name ?? "All";
 }
 
-export default function ShopExperience({ initialCategory, initialFamily, initialQuery }: { initialCategory: string; initialFamily: string; initialQuery: string }) {
+export default function ShopExperience({ initialCategory, initialQuery }: { initialCategory: string; initialQuery: string }) {
   const { products: catalogProducts, categories } = useCatalog();
   const [category, setCategory] = useState("All");
-  const [family, setFamily] = useState(normalizeDoorFamily(initialFamily));
   const [query, setQuery] = useState(initialQuery);
   const [sort, setSort] = useState("featured");
   const [itemsPerView, setItemsPerView] = useState(6);
@@ -26,27 +25,17 @@ export default function ShopExperience({ initialCategory, initialFamily, initial
     setVisibleCount(6);
   }, [initialCategory, initialQuery, categories]);
 
-  const selectedCategory = categories.find((item) => item.name.toLocaleLowerCase() === category.toLocaleLowerCase());
-  const selectedIsDoorCategory = selectedCategory?.slug === "doors" || selectedCategory?.name.toLocaleLowerCase() === "doors";
-  const doorStyles = useMemo(() => Array.from(new Set(catalogProducts.filter((product) => product.category.toLocaleLowerCase() === selectedCategory?.name.toLocaleLowerCase()).map(doorFamily))).sort((a, b) => a.localeCompare(b)), [catalogProducts, selectedCategory]);
-
-  useEffect(() => {
-    const normalized = initialFamily.trim().toLocaleLowerCase();
-    setFamily(doorStyles.find((style) => doorFamilySlug(style) === normalized || style.toLocaleLowerCase() === normalized) ?? normalizeDoorFamily(initialFamily));
-  }, [doorStyles, initialFamily]);
-
   const visibleProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     const matches = catalogProducts.filter((product) => {
       const categoryMatches = category === "All" || product.category.toLowerCase() === category.toLowerCase();
-      const familyMatches = !selectedIsDoorCategory || !family || doorFamily(product) === family;
       const searchText = `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.category} ${product.description}`.toLowerCase();
-      return categoryMatches && familyMatches && (!normalizedQuery || searchText.includes(normalizedQuery));
+      return categoryMatches && (!normalizedQuery || searchText.includes(normalizedQuery));
     });
     if (sort === "price-low") return matches.sort((a, b) => (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER));
     if (sort === "price-high") return matches.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     return matches;
-  }, [catalogProducts, category, family, query, selectedIsDoorCategory, selectedCategory]);
+  }, [catalogProducts, category, query, sort]);
   const shownProducts = visibleProducts.slice(0, visibleCount);
 
   return (
@@ -55,14 +44,14 @@ export default function ShopExperience({ initialCategory, initialFamily, initial
       <main className="shop-page shell">
         <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><span>Shop</span></div>
         <div className="shop-intro">
-          <div><p className="eyebrow"><span /> Shop Nexaluxe Homes</p><h1>{family ? <>{family} <em>doors.</em></> : <>Find your <em>finish.</em></>}</h1><p>{family ? `Explore ${family.toLowerCase()} doors and compare available designs.` : "Browse doors and home finishes, with product details and current prices."}</p></div>
+          <div><p className="eyebrow"><span /> Shop Nexaluxe Homes</p><h1>Find your <em>finish.</em></h1><p>Browse doors and home finishes, with product details and current prices.</p></div>
           <div className="shop-count"><strong>{visibleProducts.length.toString().padStart(2, "0")}</strong><span>products</span></div>
         </div>
 
         <div className="shop-toolbar">
           <div className="shop-filters" role="group" aria-label="Filter by category">
-            <button className={category === "All" ? "filter-pill active" : "filter-pill"} type="button" onClick={() => { setCategory("All"); setFamily(undefined); setVisibleCount(itemsPerView); }}>All pieces</button>
-            {categories.map((item) => <button className={category === item.name ? "filter-pill active" : "filter-pill"} type="button" key={item.id} onClick={() => { setCategory(item.name); setFamily(undefined); setVisibleCount(itemsPerView); }}>{item.name}</button>)}
+            <button className={category === "All" ? "filter-pill active" : "filter-pill"} type="button" onClick={() => { setCategory("All"); setVisibleCount(itemsPerView); }}>All pieces</button>
+            {categories.map((item) => <button className={category === item.name ? "filter-pill active" : "filter-pill"} type="button" key={item.id} onClick={() => { setCategory(item.name); setVisibleCount(itemsPerView); }}>{item.name}</button>)}
           </div>
           <div className="shop-controls">
             <label className="shop-search"><span className="visually-hidden">Search products</span><input value={query} onChange={(event) => { setQuery(event.target.value); setVisibleCount(itemsPerView); }} placeholder="Search the catalogue" /><span aria-hidden="true">⌕</span></label>

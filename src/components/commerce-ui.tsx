@@ -8,7 +8,7 @@ import { useAccountModal } from "@/components/account-modal-context";
 import { useContactDropdown } from "@/components/contact-dropdown";
 import { useCart } from "@/components/cart-context";
 import { useCatalog } from "@/components/catalog-provider";
-import { brandLogo, categories as visualCategories, discountLabel, doorFamily, doorFamilySlug, nexaluxeEmail, nexaluxePhone, Product, productPricing } from "@/data/catalog";
+import { brandLogo, categories as visualCategories, discountLabel, nexaluxeEmail, nexaluxePhone, Product, productPricing } from "@/data/catalog";
 import type { StoreCategory } from "@/components/catalog-provider";
 
 export function ProductPromotionBadge({ product }: { product: Product }) {
@@ -55,20 +55,11 @@ function HeaderIcon({ name }: { name: "user" | "cart" | "menu" | "close" }) {
 export function DoorMegaMenu({ name = "Doors", slug = "doors" }: { name?: string; slug?: string } = {}) {
   const { products: catalogProducts, isLive } = useCatalog();
   const [open, setOpen] = useState(false);
-  const [activeFamily, setActiveFamily] = useState("Classic Redwood");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
   const liveDoorProducts = isLive ? catalogProducts.filter((product) => product.category.toLocaleLowerCase() === name.toLocaleLowerCase()) : [];
-  const families = Array.from(new Set(liveDoorProducts.map(doorFamily))).sort((left, right) => left.localeCompare(right));
-  const selectedFamily = families.includes(activeFamily) ? activeFamily : families[0] ?? "";
-  const familyProducts = liveDoorProducts.filter((product) => !selectedFamily || doorFamily(product) === selectedFamily);
-  const preview = familyProducts.find((product) => product.id === previewId) ?? familyProducts[0];
+  const preview = liveDoorProducts.find((product) => product.id === previewId) ?? liveDoorProducts[0];
   const allDoorsHref = `/shop?category=${encodeURIComponent(slug)}`;
-
-  function selectFamily(family: string) {
-    setActiveFamily(family);
-    setPreviewId(null);
-  }
 
   function keepOpen() {
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
@@ -88,27 +79,22 @@ export function DoorMegaMenu({ name = "Doors", slug = "doors" }: { name?: string
       {open && <div className="door-mega-panel" id="door-mega-panel" onMouseEnter={keepOpen} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeSoon(); }}>
         <div className="door-mega-layout">
           <div className="door-mega-families">
-            <p className="door-mega-overline">Browse {name.toLocaleLowerCase()}</p>
-            <Link className="door-mega-all" href={allDoorsHref} onMouseEnter={() => selectFamily(families[0] ?? "")}>All door designs <span>→</span></Link>
-            <div className="door-mega-family-list">
-              {families.map((family) => (
-                <Link className={selectedFamily === family ? "door-family-link active" : "door-family-link"} key={family} href={`${allDoorsHref}&family=${doorFamilySlug(family)}`} onMouseEnter={() => selectFamily(family)} onFocus={() => selectFamily(family)}>
-                  <span>{family}</span><small>{liveDoorProducts.filter((product) => doorFamily(product) === family).length}</small>
-                </Link>
-              ))}
-              {!families.length && <p className="category-mega-no-products">Door styles will appear here as they are added to the live catalogue.</p>}
-            </div>
+            <p className="door-mega-overline">The {name.toLocaleLowerCase()} collection</p>
+            <h2>Interior and exterior doors.</h2>
+            <p className="door-mega-intro">Explore current designs from the live catalogue, with photos and prices updated by our team.</p>
+            <Link className="door-mega-all" href={allDoorsHref}>Shop all doors <span>→</span></Link>
           </div>
           <div className="door-mega-products">
-            <div className="door-mega-heading"><div><p className="door-mega-overline">Choose a style</p><h2>{selectedFamily ? `${selectedFamily} doors` : "Available door designs"}</h2></div><Link href={selectedFamily ? `${allDoorsHref}&family=${doorFamilySlug(selectedFamily)}` : allDoorsHref}>Shop this style <span>→</span></Link></div>
+            <div className="door-mega-heading"><div><p className="door-mega-overline">Latest listings</p><h2>Available door designs</h2></div><Link href={allDoorsHref}>Browse the catalogue <span>→</span></Link></div>
             <div className="door-mega-product-grid">
-              {familyProducts.slice(0, 4).map((product) => (
+              {liveDoorProducts.slice(0, 4).map((product) => (
                 <Link className={preview?.id === product.id ? "door-mega-product active" : "door-mega-product"} href={`/products/${encodeURIComponent(product.id)}`} key={product.id} onMouseEnter={() => setPreviewId(product.id)} onFocus={() => setPreviewId(product.id)}>
                   <span className="door-mega-thumb"><Image src={product.image} alt="" fill sizes="(max-width: 1100px) 18vw, 150px" /></span>
                   <span className="door-mega-product-name">{product.name}</span>
                   <span className="door-mega-product-price">{product.priceLabel}</span>
                 </Link>
               ))}
+              {!liveDoorProducts.length && <p className="category-mega-no-products">Door listings will appear here as they are added to the live catalogue.</p>}
             </div>
           </div>
           {preview && <Link className="door-mega-preview" href={`/products/${encodeURIComponent(preview.id)}`}>
