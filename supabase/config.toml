@@ -5,6 +5,9 @@
 # working directory name when running `supabase init`.
 project_id = "nexaluxe_project"
 
+[functions.nexa-guide]
+verify_jwt = false
+
 [api]
 enabled = true
 # Port to use for the API URL.

@@ -57,6 +57,29 @@ export function hashRequestIp(ip: string) {
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }
 
+type NexaGuideFunctionResult = { ok: boolean; status: number; data: Record<string, unknown> };
+
+export async function invokeNexaGuideFunction(payload: Record<string, unknown>): Promise<NexaGuideFunctionResult> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const serverSecret = process.env.NEXA_GUIDE_SERVER_SECRET;
+  if (!url || !key || !serverSecret) return { ok: false, status: 503, data: {} };
+  try {
+    const response = await fetch(`${url.replace(/\/$/, "")}/functions/v1/nexa-guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: key, "x-nexa-server-key": serverSecret },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      signal: AbortSignal.timeout(17_000),
+    });
+    const parsed: unknown = await response.json().catch(() => ({}));
+    const data = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {};
+    return { ok: response.ok, status: response.status, data };
+  } catch {
+    return { ok: false, status: 503, data: {} };
+  }
+}
+
 export async function getGuideInstructions() {
   const supabase = getServerSupabase();
   if (!supabase) return process.env.NEXA_GUIDE_INSTRUCTIONS?.slice(0, 4000) || DEFAULT_INSTRUCTIONS;
