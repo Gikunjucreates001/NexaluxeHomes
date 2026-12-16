@@ -73,6 +73,7 @@ export type Product = {
   name: string;
   model?: string | null;
   category: string;
+  doorType?: "interior" | "exterior" | null;
   image: string;
   price: number | null;
   regularPrice: number | null;
@@ -166,6 +167,7 @@ export type CatalogProductRow = {
   name: string;
   model: string | null;
   category: string;
+  door_type?: "interior" | "exterior" | null;
   image_url: string;
   price: number | string | null;
   regular_price: number | string | null;
@@ -174,6 +176,8 @@ export type CatalogProductRow = {
   in_stock: boolean;
   materials: string[] | null;
   material_prices: MaterialPrice[] | null;
+  created_at?: string | null;
+  updated_at?: string | null;
 };
 
 export function productFromDatabase(row: CatalogProductRow): Product {
@@ -182,6 +186,7 @@ export function productFromDatabase(row: CatalogProductRow): Product {
     name: row.name,
     model: row.model,
     category: row.category,
+    doorType: row.door_type ?? null,
     image: row.image_url?.trim() || "/nexaluxe-logo-transparent.png",
     price: row.price === null ? null : Number(row.price),
     regularPrice: row.regular_price === null ? null : Number(row.regular_price),
@@ -196,7 +201,7 @@ export function productFromDatabase(row: CatalogProductRow): Product {
     ...product,
     priceLabel: productPriceLabel(product),
     priceNote: productPriceNote(product),
-    tag: product.category === "Doors" ? (product.name.toLowerCase().includes("steel") ? "Exterior" : "Interior") : product.category,
+    tag: product.category.toLocaleLowerCase() === "doors" ? (row.door_type === "exterior" ? "Exterior" : row.door_type === "interior" ? "Interior" : product.name.toLowerCase().includes("steel") ? "Exterior" : "Interior") : product.category,
   };
 }
 

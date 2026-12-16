@@ -2,71 +2,34 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { categories, products } from "@/data/catalog";
+import { useEffect, useMemo, useState } from "react";
+import { useCatalog } from "@/components/catalog-provider";
+import { categories as visualCategories } from "@/data/catalog";
 
-const featuredDoor = products.find((product) => product.model === "NEX-18") ?? products[0];
 const slides = [
-  {
-    label: "DOORS, MADE DISTINCTIVE",
-    title: "Make a lasting first impression.",
-    description: "Explore interior and exterior doors for every room, entrance and style.",
-    image: featuredDoor.image,
-    imageAlt: featuredDoor.name,
-    href: "/shop?category=Doors",
-    action: "Shop doors",
-    imageMode: "product",
-  },
-  {
-    label: "LOCKS & HARDWARE",
-    title: "Secure the details.",
-    description: "Find locks and hardware to complete your doors and entrances.",
-    image: categories.find((category) => category.id === "locks")!.image,
-    imageAlt: "Locks and hardware from the Nexaluxe Homes range",
-    href: "/shop?category=locks",
-    action: "Explore locks",
-    imageMode: "room",
-  },
-  {
-    label: "ELECTRICAL FITTINGS",
-    title: "Make every connection count.",
-    description: "Shop sockets, switches and electrical fittings for the finishing details in every room.",
-    image: categories.find((category) => category.id === "electrical")!.image,
-    imageAlt: "Electrical fittings from the Nexaluxe Homes range",
-    href: "/shop?category=electrical",
-    action: "Explore electricals",
-    imageMode: "room",
-  },
-  {
-    label: "LIGHTING",
-    title: "Set the mood with lighting.",
-    description: "Find lighting that brings warmth, function and character to every room.",
-    image: categories.find((category) => category.id === "lighting")!.image,
-    imageAlt: "Lighting from the Nexaluxe Homes catalogue",
-    href: "/shop?category=lighting",
-    action: "Explore lighting",
-    imageMode: "room",
-  },
-  {
-    label: "CERAMICS & SURFACES",
-    title: "Find your perfect finish.",
-    description: "Explore ceramic finishes for kitchens, bathrooms and living spaces.",
-    image: categories.find((category) => category.id === "ceramics")!.image,
-    imageAlt: "Ceramic surfaces from the Nexaluxe Homes catalogue",
-    href: "/shop?category=ceramics",
-    action: "Explore ceramics",
-    imageMode: "room",
-  },
+  { categorySlug: "doors", label: "DOORS, MADE DISTINCTIVE", title: "Make a lasting first impression.", description: "Explore interior and exterior doors for every room, entrance and style.", fallbackImage: visualCategories.find((category) => category.id === "doors")!.image, action: "Shop doors", imageMode: "product" },
+  { categorySlug: "locks", label: "LOCKS & HARDWARE", title: "Secure the details.", description: "Find locks and hardware to complete your doors and entrances.", fallbackImage: visualCategories.find((category) => category.id === "locks")!.image, action: "Explore locks", imageMode: "room" },
+  { categorySlug: "electrical", label: "ELECTRICAL FITTINGS", title: "Make every connection count.", description: "Shop sockets, switches and electrical fittings for the finishing details in every room.", fallbackImage: visualCategories.find((category) => category.id === "electrical")!.image, action: "Explore electricals", imageMode: "room" },
+  { categorySlug: "lighting", label: "LIGHTING", title: "Set the mood with lighting.", description: "Find lighting that brings warmth, function and character to every room.", fallbackImage: visualCategories.find((category) => category.id === "lighting")!.image, action: "Explore lighting", imageMode: "room" },
+  { categorySlug: "ceramics", label: "CERAMICS & SURFACES", title: "Find your perfect finish.", description: "Explore ceramic finishes for kitchens, bathrooms and living spaces.", fallbackImage: visualCategories.find((category) => category.id === "ceramics")!.image, action: "Explore ceramics", imageMode: "room" },
 ];
 
 export default function HeroCarousel() {
   const [active, setActive] = useState(0);
-  const slide = slides[active];
+  const { products, categories, isLive } = useCatalog();
+  const config = slides[active];
+  const category = categories.find((item) => item.slug === config.categorySlug || item.name.toLocaleLowerCase() === config.categorySlug);
+  const featuredProduct = useMemo(() => {
+    if (!isLive || !category) return undefined;
+    return products.find((product) => product.category.toLocaleLowerCase() === category.name.toLocaleLowerCase());
+  }, [category, isLive, products]);
+  const image = featuredProduct?.image ?? config.fallbackImage;
+  const imageAlt = featuredProduct?.name ?? `${category?.name ?? config.label} from the Nexaluxe Homes range`;
+  const imageMode = featuredProduct ? "product" : config.imageMode;
+  const href = featuredProduct ? `/products/${encodeURIComponent(featuredProduct.id)}` : category ? `/shop?category=${encodeURIComponent(category.slug)}` : "/shop";
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setActive((current) => (current + 1) % slides.length);
-    }, 4000);
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % slides.length), 4000);
     return () => window.clearTimeout(timer);
   }, [active]);
 
@@ -76,15 +39,15 @@ export default function HeroCarousel() {
 
   return (
     <section className="home-hero shell" aria-label="Featured home finishes">
-      <div className={`home-hero-image home-hero-image-${slide.imageMode}`} key={slide.image}>
-        <Image src={slide.image} alt={slide.imageAlt} fill priority={active === 0} sizes="100vw" />
+      <div className={`home-hero-image home-hero-image-${imageMode}`} key={image}>
+        <Image src={image} alt={imageAlt} fill priority={active === 0} sizes="100vw" />
       </div>
       <div className="home-hero-shade" />
-      <div className="home-hero-copy" key={slide.title}>
-        <p className="home-hero-kicker">{slide.label}</p>
-        <h1>{slide.title}</h1>
-        <p className="home-hero-description">{slide.description}</p>
-        <Link className="home-hero-cta" href={slide.href}>{slide.action}<span aria-hidden="true">→</span></Link>
+      <div className="home-hero-copy" key={config.title}>
+        <p className="home-hero-kicker">{config.label}</p>
+        <h1>{config.title}</h1>
+        <p className="home-hero-description">{config.description}</p>
+        <Link className="home-hero-cta" href={href}>{config.action}<span aria-hidden="true">→</span></Link>
       </div>
       <button className="home-hero-arrow home-hero-previous" type="button" onClick={() => move(-1)} aria-label="Previous feature">‹</button>
       <button className="home-hero-arrow home-hero-next" type="button" onClick={() => move(1)} aria-label="Next feature">›</button>

@@ -9,7 +9,7 @@ type ProductParams = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
-const publicProductColumns = "id,name,model,category,image_url,price,regular_price,sku,description,in_stock,materials,material_prices";
+const publicProductColumns = "id,name,model,category,door_type,image_url,price,regular_price,sku,description,in_stock,materials,material_prices";
 
 async function findProduct(slug: string) {
   const productId = slug.trim();

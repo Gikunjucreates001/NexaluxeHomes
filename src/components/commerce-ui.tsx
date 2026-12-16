@@ -8,7 +8,8 @@ import { useAccountModal } from "@/components/account-modal-context";
 import { useContactDropdown } from "@/components/contact-dropdown";
 import { useCart } from "@/components/cart-context";
 import { useCatalog } from "@/components/catalog-provider";
-import { brandLogo, categories, discountLabel, doorFamilies, doorFamilySlug, nexaluxeEmail, nexaluxePhone, Product, productPricing, productsForDoorFamily, productsForCategory } from "@/data/catalog";
+import { brandLogo, categories as visualCategories, discountLabel, doorFamily, doorFamilySlug, nexaluxeEmail, nexaluxePhone, Product, productPricing } from "@/data/catalog";
+import type { StoreCategory } from "@/components/catalog-provider";
 
 export function ProductPromotionBadge({ product }: { product: Product }) {
   const promotion = product.promotion;
@@ -51,14 +52,18 @@ function HeaderIcon({ name }: { name: "user" | "cart" | "menu" | "close" }) {
   return <svg {...common}>{paths[name]}</svg>;
 }
 
-export function DoorMegaMenu() {
-  const { products: catalogProducts } = useCatalog();
+export function DoorMegaMenu({ name = "Doors", slug = "doors" }: { name?: string; slug?: string } = {}) {
+  const { products: catalogProducts, isLive } = useCatalog();
   const [open, setOpen] = useState(false);
   const [activeFamily, setActiveFamily] = useState("Classic Redwood");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
-  const familyProducts = catalogProducts.filter((product) => product.category === "Doors" && product.name.replace(/\s+(?:wooden\s+)?door(?:\s+.*)?$/i, "").trim() === activeFamily);
+  const liveDoorProducts = isLive ? catalogProducts.filter((product) => product.category.toLocaleLowerCase() === name.toLocaleLowerCase()) : [];
+  const families = Array.from(new Set(liveDoorProducts.map(doorFamily))).sort((left, right) => left.localeCompare(right));
+  const selectedFamily = families.includes(activeFamily) ? activeFamily : families[0] ?? "";
+  const familyProducts = liveDoorProducts.filter((product) => !selectedFamily || doorFamily(product) === selectedFamily);
   const preview = familyProducts.find((product) => product.id === previewId) ?? familyProducts[0];
+  const allDoorsHref = `/shop?category=${encodeURIComponent(slug)}`;
 
   function selectFamily(family: string) {
     setActiveFamily(family);
@@ -78,23 +83,24 @@ export function DoorMegaMenu() {
   return (
     <div className="door-mega-nav" onMouseEnter={keepOpen} onMouseLeave={closeSoon} onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
       <button className="desktop-nav-trigger" type="button" aria-expanded={open} aria-controls="door-mega-panel" onClick={() => setOpen((value) => !value)} onFocus={keepOpen}>
-        Doors <span className={open ? "door-chevron open" : "door-chevron"} aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></span>
+        {name}<span className={open ? "door-chevron open" : "door-chevron"} aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></span>
       </button>
       {open && <div className="door-mega-panel" id="door-mega-panel" onMouseEnter={keepOpen} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeSoon(); }}>
         <div className="door-mega-layout">
           <div className="door-mega-families">
-            <p className="door-mega-overline">Browse doors</p>
-            <Link className="door-mega-all" href="/shop?category=Doors" onMouseEnter={() => selectFamily(doorFamilies[0] ?? "")}>All door designs <span>→</span></Link>
+            <p className="door-mega-overline">Browse {name.toLocaleLowerCase()}</p>
+            <Link className="door-mega-all" href={allDoorsHref} onMouseEnter={() => selectFamily(families[0] ?? "")}>All door designs <span>→</span></Link>
             <div className="door-mega-family-list">
-              {doorFamilies.map((family) => (
-                <Link className={activeFamily === family ? "door-family-link active" : "door-family-link"} key={family} href={`/shop?category=Doors&family=${doorFamilySlug(family)}`} onMouseEnter={() => selectFamily(family)} onFocus={() => selectFamily(family)}>
-                  <span>{family}</span><small>{productsForDoorFamily(family).length}</small>
+              {families.map((family) => (
+                <Link className={selectedFamily === family ? "door-family-link active" : "door-family-link"} key={family} href={`${allDoorsHref}&family=${doorFamilySlug(family)}`} onMouseEnter={() => selectFamily(family)} onFocus={() => selectFamily(family)}>
+                  <span>{family}</span><small>{liveDoorProducts.filter((product) => doorFamily(product) === family).length}</small>
                 </Link>
               ))}
+              {!families.length && <p className="category-mega-no-products">Door styles will appear here as they are added to the live catalogue.</p>}
             </div>
           </div>
           <div className="door-mega-products">
-            <div className="door-mega-heading"><div><p className="door-mega-overline">Choose a style</p><h2>{activeFamily} doors</h2></div><Link href={`/shop?category=Doors&family=${doorFamilySlug(activeFamily)}`}>Shop this style <span>→</span></Link></div>
+            <div className="door-mega-heading"><div><p className="door-mega-overline">Choose a style</p><h2>{selectedFamily ? `${selectedFamily} doors` : "Available door designs"}</h2></div><Link href={selectedFamily ? `${allDoorsHref}&family=${doorFamilySlug(selectedFamily)}` : allDoorsHref}>Shop this style <span>→</span></Link></div>
             <div className="door-mega-product-grid">
               {familyProducts.slice(0, 4).map((product) => (
                 <Link className={preview?.id === product.id ? "door-mega-product active" : "door-mega-product"} href={`/products/${encodeURIComponent(product.id)}`} key={product.id} onMouseEnter={() => setPreviewId(product.id)} onFocus={() => setPreviewId(product.id)}>
@@ -107,7 +113,7 @@ export function DoorMegaMenu() {
           </div>
           {preview && <Link className="door-mega-preview" href={`/products/${encodeURIComponent(preview.id)}`}>
             <span className="door-mega-preview-image"><Image src={preview.image} alt={preview.name} fill sizes="(max-width: 1100px) 25vw, 260px" /></span>
-            <span className="door-mega-preview-caption">Quick preview · {preview.model ?? "Door design"}</span>
+            <span className="door-mega-preview-caption">Quick preview · {preview.model && preview.model !== preview.sku ? preview.model : preview.sku ?? "Door design"}</span>
             <strong>{preview.name}</strong><span>{preview.priceLabel}</span>
           </Link>}
         </div>
@@ -117,29 +123,31 @@ export function DoorMegaMenu() {
 }
 
 const categorySubgroups: Record<string, Array<{ label: string; query: string }>> = {
-  "Locks & hardware": [{ label: "Door locks", query: "lock" }, { label: "Handles & knobs", query: "handle" }, { label: "Security hardware", query: "security" }],
-  "Electrical fittings": [{ label: "Sockets", query: "socket" }, { label: "Switches", query: "switch" }, { label: "Electrical fittings", query: "electrical" }],
-  Lighting: [{ label: "Ceiling lights", query: "ceiling" }, { label: "Wall lights", query: "wall" }, { label: "LED lighting", query: "led" }],
-  "Ceramics & surfaces": [{ label: "Basins", query: "basin" }, { label: "Toilets", query: "toilet" }, { label: "Mirrors & surfaces", query: "mirror" }],
+  locks: [{ label: "Door locks", query: "lock" }, { label: "Handles & knobs", query: "handle" }, { label: "Security hardware", query: "security" }],
+  electrical: [{ label: "Sockets", query: "socket" }, { label: "Switches", query: "switch" }, { label: "Electrical fittings", query: "electrical" }],
+  lighting: [{ label: "Ceiling lights", query: "ceiling" }, { label: "Wall lights", query: "wall" }, { label: "LED lighting", query: "led" }],
+  ceramics: [{ label: "Basins", query: "basin" }, { label: "Toilets", query: "toilet" }, { label: "Mirrors & surfaces", query: "mirror" }],
+  "bath-fittings": [{ label: "Basins", query: "basin" }, { label: "Showers", query: "shower" }, { label: "Bathroom fittings", query: "bath" }],
 };
 
-export function CategoryMegaMenu({ id, label, name }: { id: string; label: string; name: string }) {
-  const { products: catalogProducts } = useCatalog();
+export function CategoryMegaMenu({ category }: { category: StoreCategory }) {
+  const { products: catalogProducts, isLive } = useCatalog();
   const { openContact } = useContactDropdown();
   const [open, setOpen] = useState(false);
-  const subgroups = categorySubgroups[name] ?? [];
+  const { id, name, slug } = category;
+  const subgroups = categorySubgroups[slug] ?? [];
   const [activeSubgroup, setActiveSubgroup] = useState<string>(subgroups[0]?.query ?? "");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
-  const category = categories.find((item) => item.id === id);
-  const categoryProducts = catalogProducts.filter((product) => product.category.toLowerCase() === name.toLowerCase());
+  const categoryVisual = visualCategories.find((item) => item.id === slug || item.id === name.toLocaleLowerCase()) ?? visualCategories.find((item) => item.id === "ceramics");
+  const categoryProducts = isLive ? catalogProducts.filter((product) => product.category.toLocaleLowerCase() === name.toLocaleLowerCase()) : [];
   const activeQuery = subgroups.find((item) => item.query === activeSubgroup)?.query ?? "";
   const rangeProducts = activeQuery
     ? categoryProducts.filter((product) => `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.description}`.toLowerCase().includes(activeQuery))
     : categoryProducts;
   const range = rangeProducts.slice(0, 3);
   const preview = range.find((product) => product.id === previewId) ?? range[0];
-  const href = `/shop?category=${encodeURIComponent(name)}`;
+  const href = `/shop?category=${encodeURIComponent(slug)}`;
 
   function selectSubgroup(query: string) {
     setActiveSubgroup(query);
@@ -159,16 +167,16 @@ export function CategoryMegaMenu({ id, label, name }: { id: string; label: strin
   return (
     <div className="door-mega-nav category-mega-nav" onMouseEnter={keepOpen} onMouseLeave={closeSoon} onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
       <button className="desktop-nav-trigger" type="button" aria-expanded={open} aria-controls={`${id}-mega-panel`} onClick={() => setOpen((value) => !value)} onFocus={keepOpen}>
-        {label}<span className={open ? "door-chevron open" : "door-chevron"} aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></span>
+        {name}<span className={open ? "door-chevron open" : "door-chevron"} aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></span>
       </button>
       {open && <div className="door-mega-panel category-mega-panel" id={`${id}-mega-panel`} onMouseEnter={keepOpen} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeSoon(); }}>
         <div className="category-mega-layout">
           <div className="category-mega-copy">
-            <p className="door-mega-overline">Browse {label.toLowerCase()}</p>
-            <h2>{category?.description ?? `Details for every room.`}</h2>
+            <p className="door-mega-overline">Browse {name.toLocaleLowerCase()}</p>
+            <h2>{categoryVisual?.description ?? `Details for every room.`}</h2>
             <p>{categoryProducts.length ? "See the current listings, specifications and availability for this collection." : "Ask our team for the latest pieces, finishes and availability in this range."}</p>
-            <Link className="door-mega-all" href={href} onMouseEnter={() => selectSubgroup("")} onFocus={() => selectSubgroup("")} onClick={() => setOpen(false)}>Shop all {label.toLowerCase()} <span>→</span></Link>
-            <div className="category-mega-subgroups" role="group" aria-label={`Browse ${label.toLowerCase()} types`}>
+            <Link className="door-mega-all" href={href} onMouseEnter={() => selectSubgroup("")} onFocus={() => selectSubgroup("")} onClick={() => setOpen(false)}>Shop all {name.toLocaleLowerCase()} <span>→</span></Link>
+            <div className="category-mega-subgroups" role="group" aria-label={`Browse ${name.toLocaleLowerCase()} types`}>
               {subgroups.map((item) => {
                 const count = categoryProducts.filter((product) => `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.description}`.toLowerCase().includes(item.query)).length;
                 return <Link className={activeSubgroup === item.query ? "door-family-link category-mega-subgroup active" : "door-family-link category-mega-subgroup"} href={`${href}&q=${encodeURIComponent(item.query)}`} key={item.query} onMouseEnter={() => selectSubgroup(item.query)} onFocus={() => selectSubgroup(item.query)} onClick={() => setOpen(false)}><span>{item.label}</span><small>{count}</small></Link>;
@@ -181,11 +189,11 @@ export function CategoryMegaMenu({ id, label, name }: { id: string; label: strin
                 <span className="category-mega-image"><Image src={product.image} alt="" fill sizes="(max-width: 1100px) 25vw, 210px" /></span>
                 <strong>{product.name}</strong><small>{product.priceLabel} · {product.inStock ? "Confirm availability" : "Currently unavailable"}</small>
               </Link>
-            )) : <div className="category-mega-empty"><Image src={category?.image ?? "/nexaluxe-logo-transparent.png"} alt="" fill sizes="(max-width: 1100px) 34vw, 300px" /><span>{categoryProducts.length ? `No listed ${subgroups.find((item) => item.query === activeSubgroup)?.label.toLowerCase() ?? "items"} yet.` : "New pieces are being added to this range."}</span><button type="button" onClick={(event) => openContact(event.currentTarget)}>Ask about this range <b aria-hidden="true">↗</b></button></div>}
+            )) : <div className="category-mega-empty"><Image src={categoryVisual?.image ?? "/nexaluxe-logo-transparent.png"} alt="" fill sizes="(max-width: 1100px) 34vw, 300px" /><span>{categoryProducts.length ? `No listed ${subgroups.find((item) => item.query === activeSubgroup)?.label.toLowerCase() ?? "items"} yet.` : "New pieces are being added to this range."}</span><button type="button" onClick={(event) => openContact(event.currentTarget)}>Ask about this range <b aria-hidden="true">↗</b></button></div>}
           </div>
           {preview && <Link className="door-mega-preview category-mega-preview" href={`/products/${encodeURIComponent(preview.id)}`}>
             <span className="door-mega-preview-image"><Image src={preview.image} alt={preview.name} fill sizes="(max-width: 1100px) 25vw, 260px" /></span>
-            <span className="door-mega-preview-caption">Quick preview · {preview.sku ?? label}</span>
+            <span className="door-mega-preview-caption">Quick preview · {preview.sku ?? name}</span>
             <strong>{preview.name}</strong><span>{preview.priceLabel}</span>
           </Link>}
         </div>
@@ -222,6 +230,7 @@ export function RouteHeader() {
   const { count } = useCart();
   const { openAccount, accountEmail } = useAccountModal();
   const { openContact } = useContactDropdown();
+  const { categories: storeCategories } = useCatalog();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -233,11 +242,9 @@ export function RouteHeader() {
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/shop">Shop all</Link>
-          <DoorMegaMenu />
-          <CategoryMegaMenu id="locks" label="Locks" name="Locks & hardware" />
-          <CategoryMegaMenu id="electrical" label="Electrical" name="Electrical fittings" />
-          <CategoryMegaMenu id="lighting" label="Lighting" name="Lighting" />
-          <CategoryMegaMenu id="ceramics" label="Ceramics" name="Ceramics & surfaces" />
+          {storeCategories.map((category) => category.slug === "doors" || category.name.toLocaleLowerCase() === "doors"
+            ? <DoorMegaMenu key={category.id} name={category.name} slug={category.slug} />
+            : <CategoryMegaMenu key={category.id} category={category} />)}
           <button className="desktop-nav-trigger contact-nav-trigger" type="button" onClick={(event) => openContact(event.currentTarget)}>Contact</button>
         </nav>
         <div className="header-actions">
@@ -250,13 +257,9 @@ export function RouteHeader() {
         </div>
         <nav className="mobile-category-nav" aria-label="Shop categories">
           <Link href="/shop">Shop all</Link>
-          <Link href="/shop?category=Doors">Doors</Link>
-          <Link href="/shop?category=Locks">Locks</Link>
-          <Link href="/shop?category=Electrical">Electrical</Link>
-          <Link href="/shop?category=Lighting">Lighting</Link>
-          <Link href="/shop?category=Ceramics">Ceramics</Link>
+          {storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id}>{category.name}</Link>)}
         </nav>
-        {menuOpen && <nav className="mobile-nav-panel" aria-label="Mobile navigation"><Link href="/shop" onClick={() => setMenuOpen(false)}>Shop all</Link><Link href="/shop?category=Doors" onClick={() => setMenuOpen(false)}>Doors</Link><Link href="/shop?category=Locks" onClick={() => setMenuOpen(false)}>Locks</Link><Link href="/shop?category=Electrical" onClick={() => setMenuOpen(false)}>Electrical</Link><Link href="/shop?category=Lighting" onClick={() => setMenuOpen(false)}>Lighting</Link><Link href="/shop?category=Ceramics" onClick={() => setMenuOpen(false)}>Ceramics</Link><button type="button" onClick={(event) => { setMenuOpen(false); openAccount(event.currentTarget); }}>{accountEmail ? "My account" : "Sign in / create account"}</button><Link href="/#projects" onClick={() => setMenuOpen(false)}>Project guidance</Link><button type="button" onClick={(event) => { openContact(event.currentTarget); setMenuOpen(false); }}>Talk to our team</button></nav>}
+        {menuOpen && <nav className="mobile-nav-panel" aria-label="Mobile navigation"><Link href="/shop" onClick={() => setMenuOpen(false)}>Shop all</Link>{storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id} onClick={() => setMenuOpen(false)}>{category.name}</Link>)}<button type="button" onClick={(event) => { setMenuOpen(false); openAccount(event.currentTarget); }}>{accountEmail ? "My account" : "Sign in / create account"}</button><Link href="/#projects" onClick={() => setMenuOpen(false)}>Project guidance</Link><button type="button" onClick={(event) => { openContact(event.currentTarget); setMenuOpen(false); }}>Talk to our team</button></nav>}
       </header>
     </>
   );
@@ -361,7 +364,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
       <div className="product-meta">
-        <div className="product-category">{product.category} {product.model && <span>· {product.model}</span>}</div>
+        <div className="product-category">{product.category} {product.model && product.model !== product.sku && <span>· {product.model}</span>}</div>
         <Link className="product-title product-title-link" href={`/products/${encodeURIComponent(product.id)}`}>{product.name}</Link>
         <span className="product-sku">SKU {product.sku ?? "Not listed"}</span>
         <div className="product-buy-row">

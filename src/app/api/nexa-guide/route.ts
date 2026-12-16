@@ -1,4 +1,4 @@
-import { allowRequest, getGuideInstructions, getGuideProducts, getRequestIp, invokeNexaGuideFunction, isSameOriginRequest, privateJson } from "@/lib/nexa-guide-api";
+import { allowRequest, getGuideCategories, getGuideInstructions, getGuideProducts, getRequestIp, invokeNexaGuideFunction, isSameOriginRequest, privateJson } from "@/lib/nexa-guide-api";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 20;
@@ -18,12 +18,11 @@ export async function POST(request: Request) {
   const question = typeof body.question === "string" ? body.question.trim().slice(0, 800) : "";
   if (!question) return privateJson({ error: "Please enter a question first." }, 400);
   try {
-    const products = await getGuideProducts(question);
-    const instructions = await getGuideInstructions();
+    const [products, categories, instructions] = await Promise.all([getGuideProducts(question), getGuideCategories(), getGuideInstructions()]);
     const history = Array.isArray(body.history)
       ? body.history.slice(-6).filter((entry): entry is { role: "user" | "assistant"; text: string } => Boolean(entry && typeof entry === "object" && ((entry as { role?: unknown }).role === "user" || (entry as { role?: unknown }).role === "assistant") && typeof (entry as { text?: unknown }).text === "string")).map((entry) => ({ role: entry.role, text: entry.text.slice(0, 500) }))
       : [];
-    const result = await invokeNexaGuideFunction({ action: "chat", question, history, instructions, products });
+    const result = await invokeNexaGuideFunction({ action: "chat", question, history, instructions, categories, products });
     if (!result.ok) return privateJson({ error: "Nexa Guide couldn’t reach the catalogue just now. Please try again or contact our team." }, result.status === 429 ? 429 : 503);
     const reply = typeof result.data.reply === "string" ? result.data.reply.slice(0, 1800) : "";
     if (!reply) return privateJson({ error: "Nexa Guide couldn’t prepare a reply just now. Please try again or contact our team." }, 503);

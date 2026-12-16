@@ -94,6 +94,7 @@ export type GuideProduct = {
   name: string;
   model: string | null;
   category: string;
+  doorType: "interior" | "exterior" | null;
   sku: string | null;
   description: string;
   priceLabel: string;
@@ -105,13 +106,25 @@ export type GuideProduct = {
   keywords: string;
 };
 
+export type GuideCategory = { name: string; slug: string };
+
+export async function getGuideCategories(): Promise<GuideCategory[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return [];
+  const supabase = createSupabaseClient(url, key, { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
+  const { data, error } = await supabase.from("categories").select("name,slug").eq("is_active", true).order("sort_order").order("name").limit(100);
+  if (error) throw new Error("categories_unavailable");
+  return (data ?? []).map((item) => ({ name: item.name, slug: item.slug }));
+}
+
 export async function getGuideProducts(question: string): Promise<GuideProduct[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return [];
   const supabase = createSupabaseClient(url, key, { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
   const [productsResult, offersResult] = await Promise.all([
-    supabase.from("products").select("id,name,model,category,image_url,price,regular_price,sku,description,in_stock,materials,material_prices").limit(1500),
+    supabase.from("products").select("id,name,model,category,door_type,image_url,price,regular_price,sku,description,in_stock,materials,material_prices").limit(1500),
     supabase.from("store_offers").select("id,title,description,kind,product_id,product_ids,target_category,discount_percent,starts_at,ends_at,is_active").limit(500),
   ]);
   if (productsResult.error || !productsResult.data) throw new Error("catalogue_unavailable");
@@ -156,6 +169,7 @@ export async function getGuideProducts(question: string): Promise<GuideProduct[]
       name: product.name,
       model: product.model ?? null,
       category: product.category,
+      doorType: product.doorType ?? null,
       sku: product.sku,
       description: product.description,
       priceLabel: productPriceLabel(listed),

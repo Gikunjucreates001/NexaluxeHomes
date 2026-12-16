@@ -55,7 +55,7 @@ export default function ProductExperience({ product: initialProduct }: { product
             <ProductPromotionBadge product={product} />
           </div>
           <div className="product-detail-info">
-            <p className="eyebrow"><span /> {product.category} {product.model && `· ${product.model}`}</p>
+            <p className="eyebrow"><span /> {product.category} {product.model && product.model !== product.sku && `· ${product.model}`}</p>
             <h1>{product.name}</h1>
             <div className="detail-price"><strong>{productPriceLabel(product, material || undefined)}</strong>{productPriceNote(product, material || undefined) && <del className="price-original">{productPriceNote(product, material || undefined)?.replace(/^Was\s+/, "")}</del>}{discountLabel(product, material || undefined) && <span className="sale-inline">{discountLabel(product, material || undefined)}</span>}</div>
             <p className="product-description">{product.description}</p>
@@ -77,7 +77,7 @@ export default function ProductExperience({ product: initialProduct }: { product
                 <dl>
                   <div><dt>Product</dt><dd>{product.name}</dd></div>
                   {product.sku && <div><dt>SKU</dt><dd>{product.sku}</dd></div>}
-                  {product.model && <div><dt>Model</dt><dd>{product.model}</dd></div>}
+                  {product.model && product.model !== product.sku && <div><dt>Model</dt><dd>{product.model}</dd></div>}
                   <div><dt>Category</dt><dd>{product.category}</dd></div>
                   <div><dt>Listed price</dt><dd>{productPriceLabel(product, material || undefined)}</dd></div>
                   {requiresMaterial && <div><dt>Material options</dt><dd>{product.materials.join(" · ")}</dd></div>}

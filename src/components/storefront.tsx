@@ -11,7 +11,7 @@ import { openNexaGuide } from "@/components/nexa-guide";
 import { AnnouncementBar, CategoryMegaMenu, DoorMegaMenu, FlashSaleCountdown, MaterialSelect, ProductCardActions, ProductPromotionBadge } from "@/components/commerce-ui";
 import HeroCarousel from "@/components/hero-carousel";
 import ThemeToggle from "@/components/theme-toggle";
-import { brandLogo, categories, discountLabel, nexaluxeEmail, nexaluxePhone, nexaluxeWhatsApp, Product, productPriceLabel, productPriceNote, products, productPricing } from "@/data/catalog";
+import { brandLogo, categories, discountLabel, nexaluxeEmail, nexaluxePhone, nexaluxeWhatsApp, Product, productPriceLabel, productPriceNote, productPricing } from "@/data/catalog";
 
 const money = (value: number) =>
   new Intl.NumberFormat("en-KE", {
@@ -59,11 +59,6 @@ function Icon({
   return <svg {...common}>{paths[name]}</svg>;
 }
 
-const featuredDoorModelNames = ["NEX-18", "NEX-17", "NEX-16"];
-const featuredDoorFallbacks = featuredDoorModelNames
-  .map((model) => products.find((product) => product.model === model))
-  .filter((product): product is Product => Boolean(product));
-
 const homeShelves = [
   {
     id: "doors",
@@ -71,7 +66,7 @@ const homeShelves = [
     overline: "THE DOOR COLLECTION",
     title: "Doors that set the tone.",
     description: "Shop interior and exterior designs, then check sizes, finishes and availability with our team.",
-    image: featuredDoorFallbacks[0]?.image ?? categories.find((category) => category.id === "doors")!.image,
+    image: categories.find((category) => category.id === "doors")!.image,
     href: "/shop?category=Doors",
     action: "Shop door designs",
     tone: "charcoal",
@@ -131,17 +126,17 @@ export default function Storefront() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedMaterial, setSelectedMaterial] = useState("");
   const [selectedMaterialError, setSelectedMaterialError] = useState(false);
-  const { products: catalogProducts } = useCatalog();
-  const featuredDoorModels = featuredDoorModelNames
-    .map((model) => catalogProducts.find((product) => product.model === model) ?? featuredDoorFallbacks.find((product) => product.model === model))
-    .filter((product): product is Product => Boolean(product));
+  const { products: catalogProducts, categories: storeCategories, isLive } = useCatalog();
+  const liveProducts = isLive ? catalogProducts : [];
+  const doorsCategory = storeCategories.find((category) => category.slug === "doors" || category.name.toLocaleLowerCase() === "doors");
+  const featuredDoorModels = liveProducts.filter((product) => product.category.toLocaleLowerCase() === doorsCategory?.name.toLocaleLowerCase()).slice(0, 3);
   const { openAccount, accountEmail } = useAccountModal();
   const { openContact } = useContactDropdown();
   const { lines: cartLines, count: cartCount, subtotal: cartTotal, addItem, setQuantity, removeItem } = useCart();
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    const matches = catalogProducts.filter((product) => {
+    const matches = liveProducts.filter((product) => {
       const matchesCategory = activeCategory === "All" || product.category === activeCategory;
       const searchable = `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.category} ${product.description}`.toLowerCase();
       return matchesCategory && (!normalizedQuery || searchable.includes(normalizedQuery));
@@ -149,7 +144,7 @@ export default function Storefront() {
     const readyToOrder = matches.filter((product) => product.inStock && product.price !== null);
     const otherListings = matches.filter((product) => !product.inStock || product.price === null);
     return (activeCategory === "All" && !normalizedQuery ? readyToOrder : [...readyToOrder, ...otherListings]).slice(0, 4);
-  }, [activeCategory, catalogProducts, query]);
+  }, [activeCategory, liveProducts, query]);
 
   function openProduct(product: Product, material = "") {
     setSelectedMaterial(material);
@@ -185,11 +180,9 @@ export default function Storefront() {
 
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/shop">Shop all</Link>
-          <DoorMegaMenu />
-          <CategoryMegaMenu id="locks" label="Locks" name="Locks & hardware" />
-          <CategoryMegaMenu id="electrical" label="Electrical" name="Electrical fittings" />
-          <CategoryMegaMenu id="lighting" label="Lighting" name="Lighting" />
-          <CategoryMegaMenu id="ceramics" label="Ceramics" name="Ceramics & surfaces" />
+          {storeCategories.map((category) => category.slug === "doors" || category.name.toLocaleLowerCase() === "doors"
+            ? <DoorMegaMenu key={category.id} name={category.name} slug={category.slug} />
+            : <CategoryMegaMenu key={category.id} category={category} />)}
         </nav>
 
         <div className="header-actions">
@@ -220,21 +213,13 @@ export default function Storefront() {
 
         <nav className="mobile-category-nav" aria-label="Shop categories">
           <Link href="/shop">Shop all</Link>
-          <Link href="/shop?category=Doors">Doors</Link>
-          <Link href="/shop?category=Locks">Locks</Link>
-          <Link href="/shop?category=Electrical">Electrical</Link>
-          <Link href="/shop?category=Lighting">Lighting</Link>
-          <Link href="/shop?category=Ceramics">Ceramics</Link>
+          {storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id}>{category.name}</Link>)}
         </nav>
 
         {mobileMenuOpen && (
           <nav className="mobile-nav-panel" aria-label="Mobile navigation">
             <Link href="/shop" onClick={() => setMobileMenuOpen(false)}>Shop all <Icon name="arrow" size={15} /></Link>
-            <Link href="/shop?category=Doors" onClick={() => setMobileMenuOpen(false)}>Doors <Icon name="arrow" size={15} /></Link>
-            <Link href="/shop?category=Locks" onClick={() => setMobileMenuOpen(false)}>Locks <Icon name="arrow" size={15} /></Link>
-            <Link href="/shop?category=Electrical" onClick={() => setMobileMenuOpen(false)}>Electrical <Icon name="arrow" size={15} /></Link>
-            <Link href="/shop?category=Lighting" onClick={() => setMobileMenuOpen(false)}>Lighting <Icon name="arrow" size={15} /></Link>
-            <Link href="/shop?category=Ceramics" onClick={() => setMobileMenuOpen(false)}>Ceramics <Icon name="arrow" size={15} /></Link>
+            {storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id} onClick={() => setMobileMenuOpen(false)}>{category.name} <Icon name="arrow" size={15} /></Link>)}
             <button className="mobile-nav-account" type="button" onClick={(event) => { setMobileMenuOpen(false); openAccount(event.currentTarget); }}>{accountEmail ? "My account" : "Sign in / create account"} <Icon name="arrow" size={15} /></button>
             <a href="#projects" onClick={() => setMobileMenuOpen(false)}>For your project <Icon name="arrow" size={15} /></a>
             <button className="mobile-nav-contact" type="button" onClick={(event) => { openContact(event.currentTarget); setMobileMenuOpen(false); }}>Talk to our team <Icon name="arrow" size={15} /></button>
@@ -264,32 +249,40 @@ export default function Storefront() {
         <HeroCarousel />
 
         <section className="category-shelves shell" aria-label="Shop by category">
-          {homeShelves.map((shelf) => (
+          {homeShelves.map((shelf) => {
+            const category = storeCategories.find((item) => item.slug === shelf.id || item.name.toLocaleLowerCase() === shelf.name.toLocaleLowerCase());
+            const shelfHref = category ? `/shop?category=${encodeURIComponent(category.slug)}` : "/shop";
+            const shelfProducts = shelf.id === "doors" ? featuredDoorModels : shelf.id === "locks" && isLive
+              ? liveProducts.filter((product) => product.category.toLocaleLowerCase() === category?.name.toLocaleLowerCase()).slice(0, 3)
+              : [];
+            return (
             <article className={`category-shelf category-shelf-${shelf.tone}`} key={shelf.id} id={`category-${shelf.id}`}>
               <div className="category-shelf-copy">
                 <p className="category-shelf-overline">{shelf.overline}</p>
                 <h2>{shelf.title}</h2>
                 <p>{shelf.description}</p>
-                <Link href={shelf.href} className="category-shelf-cta">{shelf.action}<span aria-hidden="true">→</span></Link>
+                <Link href={shelfHref} className="category-shelf-cta">{shelf.action}<span aria-hidden="true">→</span></Link>
               </div>
-              {shelf.id === "doors" ? (
-                <div className="category-shelf-door-gallery">
-                  {featuredDoorModels.map((product) => (
+              {shelfProducts.length ? (
+                <div className="category-shelf-door-gallery" aria-label={`${shelf.name} from the live catalogue`}>
+                  {shelfProducts.map((product) => (
                     <Link className="category-shelf-door-card" href={`/products/${encodeURIComponent(product.id)}`} key={product.id} aria-label={`View ${product.name}`}>
+                      <span className="category-shelf-door-badge-row"><ProductPromotionBadge product={product} /></span>
                       <span className="category-shelf-door-image"><Image src={product.image} alt={product.name} fill sizes="(max-width: 760px) 30vw, 18vw" /></span>
-                      <ProductPromotionBadge product={product} />
-                      <span className="category-shelf-door-caption">{product.model}</span>
+                      <span className="category-shelf-door-caption"><strong>{product.model && product.model !== product.sku ? product.model : product.sku || product.name}</strong><small>{product.priceLabel}</small></span>
                     </Link>
                   ))}
                 </div>
+              ) : shelf.id === "doors" && isLive ? (
+                <div className="category-shelf-product-empty">Door listings will appear here as they are added to the live catalogue.</div>
               ) : (
-                <Link className="category-shelf-image" href={shelf.href} aria-label={`Explore ${shelf.name}`}>
+                <Link className="category-shelf-image" href={shelfHref} aria-label={`Explore ${shelf.name}`}>
                   <Image src={shelf.image} alt={`${shelf.name} from Nexaluxe Homes`} fill sizes="(max-width: 760px) 88vw, 48vw" />
                   <span>Explore {shelf.name}<b aria-hidden="true">↗</b></span>
                 </Link>
               )}
             </article>
-          ))}
+          );})}
         </section>
 
         <section className="section featured-section" id="featured">
@@ -301,7 +294,7 @@ export default function Storefront() {
               </div>
               <div className="catalogue-tools">
                 <div className="filter-pills" aria-label="Filter products">
-                  {["All", "Doors", "Locks & hardware", "Electrical fittings", "Lighting", "Ceramics & surfaces", "Bath fittings"].map((category) => (
+                  {["All", ...storeCategories.map((category) => category.name)].map((category) => (
                     <button
                       type="button"
                       className={activeCategory === category ? "filter-pill active" : "filter-pill"}
@@ -331,7 +324,7 @@ export default function Storefront() {
                         </div>
                       </button>
                       <div className="product-meta">
-                        <div className="product-category">{product.category} {product.model && <span>· {product.model}</span>}</div>
+                        <div className="product-category">{product.category} {product.model && product.model !== product.sku && <span>· {product.model}</span>}</div>
                         <Link className="product-title product-title-link" href={`/products/${encodeURIComponent(product.id)}`}>{product.name}</Link>
                         <span className="product-sku">SKU {product.sku ?? "Not listed"}</span>
                         <div className="product-buy-row">
@@ -446,7 +439,7 @@ export default function Storefront() {
           <section className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-dialog-title">
             <button className="icon-button modal-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close product details"><Icon name="close" /></button>
             <div className="modal-product-image"><Image src={selectedProduct.image} alt={selectedProduct.name} fill sizes="(max-width: 720px) 90vw, 45vw" /></div>
-            <div className="modal-product-info"><p className="eyebrow"><span /> {selectedProduct.category} {selectedProduct.model && `· ${selectedProduct.model}`}</p><h2 id="product-dialog-title">{selectedProduct.name}</h2><div className="detail-price"><strong className="modal-price">{productPriceLabel(selectedProduct, selectedMaterial || undefined)}</strong>{productPriceNote(selectedProduct, selectedMaterial || undefined) && <del className="price-original">{productPriceNote(selectedProduct, selectedMaterial || undefined)?.replace(/^Was\s+/, "")}</del>}{discountLabel(selectedProduct, selectedMaterial || undefined) && <span className="sale-inline">{discountLabel(selectedProduct, selectedMaterial || undefined)}</span>}</div><p>{selectedProduct.description}</p>{selectedProduct.promotion && <p className="product-promotion-panel"><strong>{selectedProduct.promotion.title}</strong><span className="product-promotion-meta">{selectedProduct.promotion.kind.replaceAll("_", " ")} · {selectedProduct.promotion.discountPercent}% off</span>{selectedProduct.promotion.description && <span>{selectedProduct.promotion.description}</span>}</p>}<span className="product-sku">SKU {selectedProduct.sku ?? "Not listed"}</span>
+            <div className="modal-product-info"><p className="eyebrow"><span /> {selectedProduct.category} {selectedProduct.model && selectedProduct.model !== selectedProduct.sku && `· ${selectedProduct.model}`}</p><h2 id="product-dialog-title">{selectedProduct.name}</h2><div className="detail-price"><strong className="modal-price">{productPriceLabel(selectedProduct, selectedMaterial || undefined)}</strong>{productPriceNote(selectedProduct, selectedMaterial || undefined) && <del className="price-original">{productPriceNote(selectedProduct, selectedMaterial || undefined)?.replace(/^Was\s+/, "")}</del>}{discountLabel(selectedProduct, selectedMaterial || undefined) && <span className="sale-inline">{discountLabel(selectedProduct, selectedMaterial || undefined)}</span>}</div><p>{selectedProduct.description}</p>{selectedProduct.promotion && <p className="product-promotion-panel"><strong>{selectedProduct.promotion.title}</strong><span className="product-promotion-meta">{selectedProduct.promotion.kind.replaceAll("_", " ")} · {selectedProduct.promotion.discountPercent}% off</span>{selectedProduct.promotion.description && <span>{selectedProduct.promotion.description}</span>}</p>}<span className="product-sku">SKU {selectedProduct.sku ?? "Not listed"}</span>
               <MaterialSelect product={selectedProduct} value={selectedMaterial} onChange={(material) => { setSelectedMaterial(material); setSelectedMaterialError(false); }} error={selectedMaterialError} />
               <div className="detail-note"><Icon name="check" size={17} /><span>Confirm measurements, finish and availability with the Nexaluxe team before ordering.</span></div>
               {!selectedProduct.inStock ? <p className="product-stock-message">Currently unavailable. Contact our team for the latest stock update.</p> : productPricing(selectedProduct, selectedMaterial || undefined).price === null && (!selectedProduct.materialPrices.length || selectedMaterial) ? <a className="button button-dark full-button" href={`https://wa.me/${nexaluxeWhatsApp}?text=${encodeURIComponent(`Hello Nexaluxe Homes, please share the current price and availability for ${selectedProduct.name}${selectedProduct.sku ? ` (SKU ${selectedProduct.sku})` : ""}.`)}`} target="_blank" rel="noreferrer">Request a quote <Icon name="arrow" size={17} /></a> : <button className="button button-dark full-button" type="button" onClick={() => addToCart(selectedProduct)}>Add to cart <Icon name="arrow" size={17} /></button>}

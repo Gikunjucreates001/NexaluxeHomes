@@ -4,26 +4,16 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { RouteFooter, RouteHeader, ProductCard } from "@/components/commerce-ui";
 import { useCatalog } from "@/components/catalog-provider";
-import { doorFamilies, doorFamily, normalizeDoorFamily, nexaluxeWhatsApp, products } from "@/data/catalog";
+import { doorFamily, doorFamilySlug, normalizeDoorFamily, nexaluxeWhatsApp } from "@/data/catalog";
 
-const filters = [
-  { label: "All pieces", value: "All", slug: "all" },
-  { label: "Doors", value: "Doors", slug: "doors" },
-  { label: "Locks & hardware", value: "Locks & hardware", slug: "locks" },
-  { label: "Electrical fittings", value: "Electrical fittings", slug: "electrical" },
-  { label: "Lighting", value: "Lighting", slug: "lighting" },
-  { label: "Ceramics & surfaces", value: "Ceramics & surfaces", slug: "ceramics" },
-  { label: "Bath fittings", value: "Bath fittings", slug: "bath-fittings" },
-];
-
-function normalizeFilter(value: string) {
+function normalizeFilter(value: string, categories: Array<{ name: string; slug: string }>) {
   const normalized = value.toLowerCase();
-  return filters.find((filter) => filter.value.toLowerCase() === normalized || filter.slug === normalized)?.value ?? "All";
+  return categories.find((category) => category.name.toLowerCase() === normalized || category.slug === normalized)?.name ?? "All";
 }
 
 export default function ShopExperience({ initialCategory, initialFamily, initialQuery }: { initialCategory: string; initialFamily: string; initialQuery: string }) {
-  const { products: catalogProducts } = useCatalog();
-  const [category, setCategory] = useState(normalizeFilter(initialCategory));
+  const { products: catalogProducts, categories } = useCatalog();
+  const [category, setCategory] = useState("All");
   const [family, setFamily] = useState(normalizeDoorFamily(initialFamily));
   const [query, setQuery] = useState(initialQuery);
   const [sort, setSort] = useState("featured");
@@ -31,24 +21,32 @@ export default function ShopExperience({ initialCategory, initialFamily, initial
   const [visibleCount, setVisibleCount] = useState(6);
 
   useEffect(() => {
-    setCategory(normalizeFilter(initialCategory));
-    setFamily(normalizeDoorFamily(initialFamily));
+    setCategory(normalizeFilter(initialCategory, categories));
     setQuery(initialQuery);
     setVisibleCount(6);
-  }, [initialCategory, initialFamily, initialQuery]);
+  }, [initialCategory, initialQuery, categories]);
+
+  const selectedCategory = categories.find((item) => item.name.toLocaleLowerCase() === category.toLocaleLowerCase());
+  const selectedIsDoorCategory = selectedCategory?.slug === "doors" || selectedCategory?.name.toLocaleLowerCase() === "doors";
+  const doorStyles = useMemo(() => Array.from(new Set(catalogProducts.filter((product) => product.category.toLocaleLowerCase() === selectedCategory?.name.toLocaleLowerCase()).map(doorFamily))).sort((a, b) => a.localeCompare(b)), [catalogProducts, selectedCategory]);
+
+  useEffect(() => {
+    const normalized = initialFamily.trim().toLocaleLowerCase();
+    setFamily(doorStyles.find((style) => doorFamilySlug(style) === normalized || style.toLocaleLowerCase() === normalized) ?? normalizeDoorFamily(initialFamily));
+  }, [doorStyles, initialFamily]);
 
   const visibleProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     const matches = catalogProducts.filter((product) => {
       const categoryMatches = category === "All" || product.category.toLowerCase() === category.toLowerCase();
-      const familyMatches = category !== "Doors" || !family || doorFamily(product) === family;
+      const familyMatches = !selectedIsDoorCategory || !family || doorFamily(product) === family;
       const searchText = `${product.name} ${product.model ?? ""} ${product.sku ?? ""} ${product.category} ${product.description}`.toLowerCase();
       return categoryMatches && familyMatches && (!normalizedQuery || searchText.includes(normalizedQuery));
     });
     if (sort === "price-low") return matches.sort((a, b) => (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER));
     if (sort === "price-high") return matches.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     return matches;
-  }, [catalogProducts, category, family, query, sort]);
+  }, [catalogProducts, category, family, query, selectedIsDoorCategory, selectedCategory]);
   const shownProducts = visibleProducts.slice(0, visibleCount);
 
   return (
@@ -63,19 +61,14 @@ export default function ShopExperience({ initialCategory, initialFamily, initial
 
         <div className="shop-toolbar">
           <div className="shop-filters" role="group" aria-label="Filter by category">
-            {filters.map((filter) => <button className={category === filter.value ? "filter-pill active" : "filter-pill"} type="button" key={filter.value} onClick={() => { setCategory(filter.value); if (filter.value !== "Doors") setFamily(undefined); setVisibleCount(itemsPerView); }}>{filter.label}</button>)}
+            <button className={category === "All" ? "filter-pill active" : "filter-pill"} type="button" onClick={() => { setCategory("All"); setFamily(undefined); setVisibleCount(itemsPerView); }}>All pieces</button>
+            {categories.map((item) => <button className={category === item.name ? "filter-pill active" : "filter-pill"} type="button" key={item.id} onClick={() => { setCategory(item.name); setFamily(undefined); setVisibleCount(itemsPerView); }}>{item.name}</button>)}
           </div>
           <div className="shop-controls">
             <label className="shop-search"><span className="visually-hidden">Search products</span><input value={query} onChange={(event) => { setQuery(event.target.value); setVisibleCount(itemsPerView); }} placeholder="Search the catalogue" /><span aria-hidden="true">⌕</span></label>
             <label className="sort-select"><span className="visually-hidden">Sort products</span><select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label>
           </div>
         </div>
-
-        {category === "Doors" && <div className="shop-family-filter" role="group" aria-label="Filter door family">
-          <span>Door styles</span>
-          <button className={!family ? "door-style-chip active" : "door-style-chip"} type="button" onClick={() => { setFamily(undefined); setVisibleCount(itemsPerView); }}>All styles</button>
-          {doorFamilies.map((doorType) => <button className={family === doorType ? "door-style-chip active" : "door-style-chip"} type="button" key={doorType} onClick={() => { setFamily(doorType); setVisibleCount(itemsPerView); }}>{doorType}</button>)}
-        </div>}
 
         {visibleProducts.length > 0 ? (
           <>
