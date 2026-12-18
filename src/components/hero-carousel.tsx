@@ -29,7 +29,8 @@ export default function HeroCarousel() {
   const href = featuredProduct ? `/products/${encodeURIComponent(featuredProduct.id)}` : category ? `/shop?category=${encodeURIComponent(category.slug)}` : "/shop";
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setActive((current) => (current + 1) % slides.length), 4000);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % slides.length), 5600);
     return () => window.clearTimeout(timer);
   }, [active]);
 
@@ -51,6 +52,9 @@ export default function HeroCarousel() {
       </div>
       <button className="home-hero-arrow home-hero-previous" type="button" onClick={() => move(-1)} aria-label="Previous feature">‹</button>
       <button className="home-hero-arrow home-hero-next" type="button" onClick={() => move(1)} aria-label="Next feature">›</button>
+      <div className="home-hero-indicators" role="group" aria-label="Choose a featured category">
+        {slides.map((slide, index) => <button className={active === index ? "home-hero-indicator active" : "home-hero-indicator"} type="button" key={slide.categorySlug} onClick={() => setActive(index)} aria-label={`Show ${slide.label.toLocaleLowerCase()}`} aria-pressed={active === index}><span />{slide.categorySlug}</button>)}
+      </div>
     </section>
   );
 }
