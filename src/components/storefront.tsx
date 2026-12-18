@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/components/cart-context";
 import { useCatalog } from "@/components/catalog-provider";
 import { useAccountModal } from "@/components/account-modal-context";
@@ -126,6 +126,34 @@ export default function Storefront() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedMaterial, setSelectedMaterial] = useState("");
   const [selectedMaterialError, setSelectedMaterialError] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedProduct(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [selectedProduct]);
   const { products: catalogProducts, categories: storeCategories, isLive } = useCatalog();
   const liveProducts = isLive ? catalogProducts : [];
   const doorsCategory = storeCategories.find((category) => category.slug === "doors" || category.name.toLocaleLowerCase() === "doors");
@@ -194,17 +222,18 @@ export default function Storefront() {
           >
             <Icon name={searchOpen ? "close" : "search"} />
           </button>
-          <button className="cart-button" type="button" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${cartCount} items`} title="Open cart">
+          <button className="cart-button" type="button" onClick={() => { setMobileMenuOpen(false); setCartOpen(true); }} aria-label={`Open cart, ${cartCount} items`} title="Open cart">
             <Icon name="cart" /> <span className="cart-label">Cart</span>
             <span className="cart-count" aria-label={`${cartCount} items in cart`}>{cartCount}</span>
           </button>
           <ThemeToggle />
-          <button className="account-button" type="button" onClick={(event) => openAccount(event.currentTarget)} aria-label={accountEmail ? "Open signed-in account" : "Sign in or create an account"} title={accountEmail ?? "Account"} data-signed-in={Boolean(accountEmail)}><Icon name="user" /><span>{accountEmail ? "Account" : "Sign in"}</span></button>
+          <button className="account-button" type="button" onClick={(event) => { setMobileMenuOpen(false); openAccount(event.currentTarget); }} aria-label={accountEmail ? "Open signed-in account" : "Sign in or create an account"} title={accountEmail ?? "Account"} data-signed-in={Boolean(accountEmail)}><Icon name="user" /><span>{accountEmail ? "Account" : "Sign in"}</span></button>
           <button
             className="icon-button mobile-menu-toggle"
             type="button"
             aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="storefront-mobile-navigation"
             onClick={() => { setSearchOpen(false); setMobileMenuOpen((open) => !open); }}
           >
             <Icon name={mobileMenuOpen ? "close" : "menu"} />
@@ -217,7 +246,7 @@ export default function Storefront() {
         </nav>
 
         {mobileMenuOpen && (
-          <nav className="mobile-nav-panel" aria-label="Mobile navigation">
+          <nav className="mobile-nav-panel" id="storefront-mobile-navigation" aria-label="Mobile navigation">
             <Link href="/shop" onClick={() => setMobileMenuOpen(false)}>Shop all <Icon name="arrow" size={15} /></Link>
             {storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id} onClick={() => setMobileMenuOpen(false)}>{category.name} <Icon name="arrow" size={15} /></Link>)}
             <button className="mobile-nav-account" type="button" onClick={(event) => { setMobileMenuOpen(false); openAccount(event.currentTarget); }}>{accountEmail ? "My account" : "Sign in / create account"} <Icon name="arrow" size={15} /></button>
@@ -244,6 +273,8 @@ export default function Storefront() {
           </div>
         )}
       </header>
+
+      {mobileMenuOpen && <button className="mobile-nav-scrim" type="button" aria-label="Close navigation menu" onClick={() => setMobileMenuOpen(false)} />}
 
       <main id="top">
         <HeroCarousel />

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RouteFooter, RouteHeader } from "@/components/commerce-ui";
 import { useCart } from "@/components/cart-context";
-import { brandLogo, nexaluxeAddress } from "@/data/catalog";
+import { nexaluxeAddress } from "@/data/catalog";
 import { createClient } from "@/lib/supabase/client";
 
 const money = (value: number) =>
@@ -22,6 +22,7 @@ export default function CheckoutExperience() {
   const [couponCode, setCouponCode] = useState("");
   const [coupon, setCoupon] = useState<Coupon | null>(null);
   const [couponMessage, setCouponMessage] = useState("");
+  const [couponOpen, setCouponOpen] = useState(false);
   const [checkoutMessage, setCheckoutMessage] = useState("");
   const [checkingCoupon, setCheckingCoupon] = useState(false);
   const discount = coupon && !coupon.first_order_only
@@ -77,29 +78,29 @@ export default function CheckoutExperience() {
         <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/cart">Your cart</Link><span>/</span><span>Checkout</span></div>
         <section className="checkout-card">
           <div className="checkout-main">
-            <p className="eyebrow"><span /> Secure checkout</p>
-            <h1>Delivery, collection, <em>your way.</em></h1>
-            <p className="checkout-lead">Add your delivery details, choose a collection option and review the payment method for your order.</p>
+            <p className="eyebrow"><span /> Checkout</p>
+            <h1>Complete your <em>order.</em></h1>
+            <p className="checkout-lead">Add your details, choose delivery or pickup, then review your order.</p>
 
             <div className="checkout-stepper" aria-label="Order steps">
-              <span className="active"><i>01</i> Billing details</span><b aria-hidden="true" /><span className={fulfilment === "delivery" ? "active" : ""}><i>02</i> {fulfilment === "pickup" ? "Shop pickup" : "Delivery"}</span><b aria-hidden="true" /><span><i>03</i> Payment setup</span>
+              <span className="active"><i>01</i> Your details</span><b aria-hidden="true" /><span className="active"><i>02</i> {fulfilment === "pickup" ? "Pickup" : "Delivery"}</span><b aria-hidden="true" /><span><i>03</i> Payment</span>
             </div>
 
             {lines.length ? (
               <form className="checkout-form" onSubmit={handleCheckout}>
                 <section className="checkout-section">
-                  <div className="checkout-section-heading"><span>01</span><div><h2>Your details</h2><p>These details stay in this form until secure checkout is connected.</p></div></div>
+                  <div className="checkout-section-heading"><span>01</span><div><h2>Contact details</h2><p>We’ll use these details for order updates.</p></div></div>
                   <div className="checkout-form-grid">
                     <label className="checkout-field">First name *<input name="firstName" autoComplete="given-name" required /></label>
                     <label className="checkout-field">Last name *<input name="lastName" autoComplete="family-name" required /></label>
                     <label className="checkout-field checkout-field-wide">Company name <small>Optional</small><input name="company" autoComplete="organization" /></label>
-                    <label className="checkout-field checkout-field-wide">Phone number *<input name="phone" type="tel" autoComplete="tel" placeholder="+254" required /></label>
-                    <label className="checkout-field checkout-field-wide">Email address *<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
+                    <label className="checkout-field">Phone number *<input name="phone" type="tel" autoComplete="tel" placeholder="+254" required /></label>
+                    <label className="checkout-field">Email address *<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></label>
                   </div>
                 </section>
 
                 <section className="checkout-section">
-                  <div className="checkout-section-heading"><span>02</span><div><h2>How would you like to receive it?</h2><p>Choose delivery or collect from the Nexaluxe shop.</p></div></div>
+                  <div className="checkout-section-heading"><span>02</span><div><h2>Delivery or pickup</h2><p>Choose how you’d like to receive your items.</p></div></div>
                   <div className="fulfilment-options" role="radiogroup" aria-label="Delivery or shop pickup">
                     <button type="button" role="radio" aria-checked={fulfilment === "delivery"} className={fulfilment === "delivery" ? "fulfilment-option selected" : "fulfilment-option"} onClick={() => setFulfilment("delivery")}><span className="fulfilment-radio" /><strong>Deliver to my address</strong><small>Delivery fee and timing depend on your location.</small></button>
                     <button type="button" role="radio" aria-checked={fulfilment === "pickup"} className={fulfilment === "pickup" ? "fulfilment-option selected" : "fulfilment-option"} onClick={() => setFulfilment("pickup")}><span className="fulfilment-radio" /><strong>Pick up from the shop</strong><small>{nexaluxeAddress} · no delivery fee.</small></button>
@@ -114,23 +115,31 @@ export default function CheckoutExperience() {
                 </section>
 
                 <section className="checkout-section checkout-coupon-section">
-                  <div className="checkout-section-heading"><span>03</span><div><h2>Have a coupon?</h2><p>Check a currently published code.</p></div></div>
-                  <div className="checkout-coupon-row"><label className="visually-hidden" htmlFor="checkout-coupon">Coupon code</label><input id="checkout-coupon" value={couponCode} onChange={(event) => setCouponCode(event.target.value)} placeholder="Enter coupon code" /><button type="button" onClick={() => void applyCoupon()} disabled={checkingCoupon}>{checkingCoupon ? "Checking…" : "Apply coupon"}</button></div>
-                  {couponMessage && <p className={coupon ? "coupon-feedback success" : "coupon-feedback"} role="status">{couponMessage}</p>}
+                  <button className="checkout-disclosure" type="button" aria-expanded={couponOpen} aria-controls="checkout-coupon-fields" onClick={() => setCouponOpen((open) => !open)}>
+                    <span><strong>{coupon ? `Coupon applied · ${coupon.code}` : "Have a coupon?"}</strong><small>{coupon ? "Your estimate is updated below." : "Add a code to check for a discount."}</small></span>
+                    <span>{couponOpen ? "Close" : coupon ? "View" : "Add code"}<b aria-hidden="true">{couponOpen ? "−" : "+"}</b></span>
+                  </button>
+                  {couponOpen && <div id="checkout-coupon-fields" className="checkout-coupon-fields">
+                    <div className="checkout-coupon-row"><label className="visually-hidden" htmlFor="checkout-coupon">Coupon code</label><input id="checkout-coupon" value={couponCode} onChange={(event) => setCouponCode(event.target.value)} placeholder="Enter coupon code" /><button type="button" onClick={() => void applyCoupon()} disabled={checkingCoupon}>{checkingCoupon ? "Checking…" : "Apply"}</button></div>
+                    {couponMessage && <p className={coupon ? "coupon-feedback success" : "coupon-feedback"} role="status">{couponMessage}</p>}
+                  </div>}
                 </section>
 
                 <section className="checkout-section">
-                  <div className="checkout-section-heading"><span>04</span><div><h2>Choose a payment method</h2><p>These methods will be enabled when the payment provider is connected.</p></div></div>
+                  <div className="checkout-section-heading"><span>03</span><div><h2>Payment method</h2><p>Choose how you plan to pay. Secure payment setup is not active yet.</p></div></div>
                   <div className="payment-method-options" role="radiogroup" aria-label="Payment method">
                     {([ ["mpesa", "M-Pesa"], ["visa", "Visa"], ["mastercard", "Mastercard"] ] as const).map(([id, label]) => <button type="button" role="radio" aria-checked={paymentMethod === id} aria-label={`${label} payment method`} className={paymentMethod === id ? "payment-method-option selected" : "payment-method-option"} key={id} onClick={() => { setPaymentMethod(id); setCheckoutMessage(""); }}><span className="payment-method-choice-mark" aria-hidden="true" /><PaymentMark method={id} /><span className="payment-method-label">{label}</span></button>)}
                   </div>
                   <p className="payment-selection-note"><span aria-hidden="true">i</span>{paymentMethod === "mpesa" ? "M-Pesa is selected. Secure payment will start after the payment service is connected." : `${paymentMethod === "visa" ? "Visa" : "Mastercard"} is selected. Card details will be collected only on the secure payment provider.`}</p>
                 </section>
 
-                <label className="checkout-field checkout-notes-field">Order notes <small>Optional</small><textarea name="notes" rows={3} placeholder="Add measurements, directions or finish preferences." /></label>
-                <button className="button button-dark checkout-submit" type="submit">Review secure checkout <span aria-hidden="true">→</span></button>
+                <details className="checkout-notes">
+                  <summary><span><strong>Add an order note</strong><small>Optional · measurements or delivery directions</small></span><b aria-hidden="true">+</b></summary>
+                  <label className="checkout-field checkout-notes-field">Order notes<textarea name="notes" rows={3} placeholder="Add measurements, directions or finish preferences." /></label>
+                </details>
+                <button className="button button-dark checkout-submit" type="submit">Review order <span aria-hidden="true">→</span></button>
                 {checkoutMessage && <p className="checkout-privacy" role="status">{checkoutMessage}</p>}
-                <p className="checkout-privacy">No payment credentials are collected here. We’ll activate payment only after the merchant provider and verified payment callback are configured.</p>
+                <p className="checkout-privacy">You won’t be charged here. Secure payment will be enabled when the payment provider is connected.</p>
               </form>
             ) : (
               <div className="checkout-empty"><p>Your cart is empty, so there’s nothing to check out yet.</p><Link className="button button-dark" href="/shop">Browse the catalogue <span aria-hidden="true">→</span></Link></div>
@@ -138,7 +147,6 @@ export default function CheckoutExperience() {
           </div>
 
           <aside className="checkout-summary">
-            <div className="checkout-summary-brand"><Image src={brandLogo} alt="Nexaluxe Homes" width={112} height={112} /></div>
             <p className="eyebrow"><span /> Order summary</p>
             <h2>{count} {count === 1 ? "item" : "items"}</h2>
             <div className="checkout-summary-lines">

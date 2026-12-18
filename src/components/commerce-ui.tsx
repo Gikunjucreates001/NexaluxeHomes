@@ -219,6 +219,20 @@ export function RouteHeader() {
   const { categories: storeCategories } = useCatalog();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
   return (
     <>
       <AnnouncementBar />
@@ -234,7 +248,7 @@ export function RouteHeader() {
           <button className="desktop-nav-trigger contact-nav-trigger" type="button" onClick={(event) => openContact(event.currentTarget)}>Contact</button>
         </nav>
         <div className="header-actions">
-          <button className="mobile-menu-toggle route-menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label={menuOpen ? "Close menu" : "Open menu"}>
+          <button className="mobile-menu-toggle route-menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="route-mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"}>
             <HeaderIcon name={menuOpen ? "close" : "menu"} />
           </button>
           <ThemeToggle />
@@ -245,8 +259,9 @@ export function RouteHeader() {
           <Link href="/shop">Shop all</Link>
           {storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id}>{category.name}</Link>)}
         </nav>
-        {menuOpen && <nav className="mobile-nav-panel" aria-label="Mobile navigation"><Link href="/shop" onClick={() => setMenuOpen(false)}>Shop all</Link>{storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id} onClick={() => setMenuOpen(false)}>{category.name}</Link>)}<button type="button" onClick={(event) => { setMenuOpen(false); openAccount(event.currentTarget); }}>{accountEmail ? "My account" : "Sign in / create account"}</button><Link href="/#projects" onClick={() => setMenuOpen(false)}>Project guidance</Link><button type="button" onClick={(event) => { openContact(event.currentTarget); setMenuOpen(false); }}>Talk to our team</button></nav>}
+        {menuOpen && <nav className="mobile-nav-panel" id="route-mobile-navigation" aria-label="Mobile navigation"><Link href="/shop" onClick={() => setMenuOpen(false)}>Shop all</Link>{storeCategories.map((category) => <Link href={`/shop?category=${encodeURIComponent(category.slug)}`} key={category.id} onClick={() => setMenuOpen(false)}>{category.name}</Link>)}<button type="button" onClick={(event) => { setMenuOpen(false); openAccount(event.currentTarget); }}>{accountEmail ? "My account" : "Sign in / create account"}</button><Link href="/#projects" onClick={() => setMenuOpen(false)}>Project guidance</Link><button type="button" onClick={(event) => { openContact(event.currentTarget); setMenuOpen(false); }}>Talk to our team</button></nav>}
       </header>
+      {menuOpen && <button className="mobile-nav-scrim" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}
     </>
   );
 }
